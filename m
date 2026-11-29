@@ -1,72 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795870634;
-	b=LZ5aJPyi/NrKrwvx1+QWW+KCdEcNf55a8MobfCbcK3Z76zLFmz8SPgU0IXfEDP1Q09OU
-	 OGxgkoKzayGN4B6yZ3m3j+2SQKCGhahUFhdP0iA2oFGiGrQE+8EcQ/f/buldvjSlWepNj
-	 gEVSq+6uyV7nRPDtGfDxtWXQAG4AISJVrcUJYkGYeCPDAMYhlOGSiT0gqfAv/aWczEhqi
-	 S3hDNb+XydtWvSxMB7dmZU6/2ZvGFawLWQdZ+pAgJorm8vx3eCcTISAVXH5GYEANj/d85
-	 Km7eD4jsBQ2XCErlzBA7JrRWx5o0jbxFs9PVvsYse7XLQoqBnc7CSU93W48Rp71v9Eg==
+	t=1795931495;
+	b=iA9rvMLJPffQYsFi7Hcf2LUd9ZqiJtV6HktKrr0sTtNOUAcVuTiwc6OKhMe++HXv3q8x
+	 fDgW0h84zGu8WyssiyI033ILRHv45r6ubdHR5p5t3xzfIyFOiI73vTCvcP7vbWkrE2boG
+	 OHIb5nnx796jZJr+U6vD1Iqr6SboPIC2UFNYXQ9FELWHkpbySF52zg7EO5//WYCK+tbko
+	 FkG50S4vO13uJdEsBVqSKTgPo2U837qq2t+pka3IRxlPN20UEy08N2aUf8HEDPGiEUxwJ
+	 Z8sGoFAG48QYuLPknbHFki6N4wGV8bcjh1U7tanXxXWDJQIvdVJzPJiCYA/Cl6m4jEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795870634;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EPxTLPfoBK3PPgjWgiw6iGk4zPm7/v5pjm9laW56TJg=;
-	b=LyHtI7IQ4fYBG+csy+cCZdQqWoVpsndQxW64AO3Nx6/FzLq/XODKZeJY1o9ncAP8Zxu4
-	 VE4Hvfr3fSewDY2ABoSt9FFyGCqSdHGnMmEfk2SorJF0xkS0imjScbPtmCu7O09aDKvtS
-	 81Cd2hzbVJSTU+vzPdoEge6zFAZWNcWxNhao+ZYZcVISsFsTRqKpGzpQzYfhKOc+viFJG
-	 epJ/ANVA5l/tIb5YuqsLHlXJ+XLVw9pIN6FQ9caDYtdiNSDikuORaxgYUJv+jPdOsQoXI
-	 rKRN2TFEEKS5WKyP4c3ishpElQltM5QeK62Sp/VTDubjTBiBC1NtjERooVXw/7XEOQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795931495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
+	b=EerxWZXgdlx/bdCjnumGEXnb3CR+x1jsUp01KMzynmbBD/A2kM8oP7q0DSpjNtAX5DOC
+	 jKKDlJVuAPZ4ifgQ336nH6FRI46BcOjptEarI4Oaz/vk3K44moc5gATrnGpyFdCkiBQcE
+	 jj+bL4icKrR9MehBSkrmaUie8fJmmXXAFVcbsAveQjX4D/12DVRNNzc0x9a64VUg0J8FE
+	 5DmvKSChIHYXryuWtqc5qHucH4gEMYSglyv9DDIYtb6Q+9ZA+fvTRPSxmHsId8t7KMtYK
+	 +vZIIH1lhnxRmQC4qrNSSmkuzXc7m3oHWYvRMqTs6AdGg0lgpTRG+1SUwgZK9oyXMsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Y+JZ3cre;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0D4606A31C;
-	Sat, 28 Nov 2026 12:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0D4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 2f05a882eb2b11f19a56ed5b684f684d-20261128
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:30f1577c-c2c9-4467-91ed-c9fb6eafb2f4,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:30f1577c-c2c9-4467-91ed-c9fb6eafb2f4,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:268a07d0d7da82e67350cb7afb98aca3,BulkI
-	D:261128205657BCSUFCOH,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|136|153|841|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,U
-	RL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,
-	SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 2f05a882eb2b11f19a56ed5b684f684d-20261128
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(36.106.123.207)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 435226604; Sat, 28 Nov 2026 20:56:53 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <jeremy.jean@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>
-Cc: Bradley Morgan <brads@mainlining.org>,
-	Eric Paris <eparis@redhat.com>,
-	audit@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] audit: fix UAF in kauditd_send_queue()
-Date: Sat, 28 Nov 2026 07:56:50 -0500
-Message-ID: <20261128125650.3511329-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <a9f7228c3ab1989bc1b26a0f4e686293@oss.cyber.gouv.fr>
-References: <20261031211258.1626829-2-Jeremy.Jean@oss.cyber.gouv.fr> <b446cedf8a7977337389f8cdc1e5acce@paul-moore.com> <341401a3fa5863542319566051bde1ea@oss.cyber.gouv.fr> <CAHC9VhQECaSwpjUgSoCgZAgEphEk2jKnZFESn4ivM6JAjrC7HQ@mail.gmail.com> <a9f7228c3ab1989bc1b26a0f4e686293@oss.cyber.gouv.fr>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C91606A31C
+	for <audit@vger.kernel.org>; Sun, 29 Nov 2026 05:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C91606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Y+JZ3cre
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b51389f58cso100460077b3.3
+        for <audit@vger.kernel.org>; Sat, 28 Nov 2026 21:51:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795931494; x=1796536294; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
+        b=Y+JZ3creVpd6St42LdWw6PYY1ApFHVDl/XyEyM+Yu9Xdurx1kXXg4/OC2OjHHRxMQq
+         lCkpVenJn00k2ePrHFmXcRXsGGS5kvop6kBnvm0+YIHMXVAEs95EuI57mRHyVQolVy3s
+         kyBX5YlWU7ugScCBhuU5RF+STW2/re9xwDp80=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795931494; x=1796536294;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+EHkK2WWoQQriF/eZgnM6dyOEXMNGMKDLFUkpV3Guhg=;
+        b=s541HC1H1InxEYhPGFQ3v28YLXf3ly2QdMfSwgsx5uQNh5BRREYODg41SQNLCudpoL
+         +9gRDUm49mJwpGKNzT6U5OMDz9PXyEVyRJh7EetObHtx092WulVckmHJEZl6+usAzO8n
+         bPUP3FBsBin3xefaN6kM+XmIIyt7zdtgUNOcze+feQRA9AVlXpdfdEpd66yMDVKRufPf
+         7RR58M5PE8b7nM8KSFHxySxSqy9YABxehdc+ajBVnI4urg2TqkNh0e/BrX2heWr5I2Sp
+         0pqvJZ/mAWau7TkqNknHKZwfwzoO0pOLrkyDOOdGGJKdIN0XAmB8vSvuqsFpRyFnAsHP
+         XCnA==
+X-Forwarded-Encrypted: i=1; AL+hErGWBfP7gMbxS3qhY3+tbHHD9kmHkf7nan31j39DGSdDuneFtEnZp1VSJie/2dOJtoQO7aXjvg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z98w8zBEWy3lCsQRO9cLVPPx/l6Cs3BmIwgiMVAYnYuUSasASOk
+	0yUjKA5TcuN1yZH8bykVU9DZRagxyP91EddsOvgL4VFeMIQFCMqWHwfChdnpkI5e630=
+X-Gm-Gg: AZFdTZdmBRcNzKU9fcDIs4kQfGxSxDI/mVSrnVUYvnJ0dx3NRLXmMv2KRnzj34kpDFX
+	NQ0VAH9WihjulRCENvGwlRuHYwLFmD5UQH3sHj3g67+R5YE/Ljk9UGHHdmCHrBvK5RyVr4UbZ7j
+	OBBNn2TAxFWvL7akBM5piTtFELrYS0pT7GnNV/Bfp5MK1xy/O4enQKbVEBU3sUS9dgalEvezxwn
+	Qk12NKLgsub4PxP4kcwBU744cnoJ1LCJ5N8n57Ix7Y5dw3VfSHVj9wH4M6T0tlT1IgtFUucvJZT
+	7y55Zgv82yXvfdILp/LKHmd0YxSDUNX2C5T60ik3mf9I/jPy9MzLShxSG6DigLFGOAr0GrM5XHb
+	VCO1+Oz86MgKQ4CKf4ROpyAtZR2VXuXDPg+VgyIRS9XMc3SXLhjpRKkqyjPUu5ZdqvjrDAWDz0u
+	+5TdGfgfzmX1GgSE/H+5KO+mvldz5//Edwy5VB4j/Cpe89St2PWQr9y29IUveSu/uCBoT3MLk1e
+	umXFzYjRvTJgNRp//LgRncwE+/uoIYsHGxKXJCei9qgDVQHmB1VB53rvCPROVHPvdyrYDuveUHR
+	QwL4LHQwPMNx+sgc5puUAvUSSJFgPZirZ0wA3KyUQIH2pGUymzVx5hVVPTlcUcYn+qA/qvj6YF6
+	SIyJhLS6iDW4Fc2b2L/srXuuENlCoUkuwhetUu4XIn1j5i6pxeSoY3Q6kE339Hyw2U0Z8nsp0Tt
+	EimYPfj5rfpHKAu60mG4gwZS5UGUjo7PLcmNtYW5oLHafAfpRuDodyHjbqvAW0LwdJz3frt6hcW
+	4IAToXDfsWUDUVwPmp/CT8=
+X-Received: by 2002:a05:690c:3685:b0:8b0:ee4a:326c with SMTP id 00721157ae682-8b520533a1fmr105325437b3.111.1795931494318;
+        Sat, 28 Nov 2026 21:51:34 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df335b3aesm13422269d50.12.2026.11.28.21.51.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:51:32 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:51:29 -0800
+Message-ID: <cover.1795891579.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH 0/2] mm/util: use FOLL_ANON in get_cmdline() like
+	/proc/pid/cmdline
+To: Andrew Morton <akpm@linux-foundation.org>,
+    David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+    "Liam R. Howlett" <liam@infradead.org>,
+    Vlastimil Babka <vbabka@kernel.org>,
+    Mike Rapoport <rppt@kernel.org>,
+    Suren Baghdasaryan <surenb@google.com>,
+    Michal Hocko <mhocko@suse.com>,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    Chris Mason <mason@kernel.org>,
+    Paul Moore <paul@paul-moore.com>,
+    Kees Cook <kees@kernel.org>,
+    Willy Tarreau <w@1wt.eu>,
+    audit@vger.kernel.org
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -76,46 +107,41 @@ List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Tue, Nov 17, 2026 at 11:36:19AM +0100, Jérémy Jean wrote:
->   retry:
-> -               /* grab an extra skb reference in case of error */
-> -               skb_get(skb);
-> -               rc = netlink_unicast(sk, skb, portid, 0);
-> +               /* clone the skb for retries in case of error */
-> +               skb_retry = skb_clone(skb, GFP_KERNEL);
-> +               if (skb_retry)
-> +                       rc = netlink_unicast(sk, skb, portid, 0);
-> +               else
-> +                       rc = -EAGAIN;
->                  if (rc < 0) {
-> +                       if (!skb_retry) {
-> +                               /* No send was attempted, so return the 
-> skb for a later pass. */
-> +                               skb_queue_head(queue, skb);
-> +                               rc = 0;
-> +                               break;
-> +                       }
-> +
-> +                       if (skb == skb_tail)
-> +                               skb_tail = skb_retry;
-> +                       skb = skb_retry;
+get_cmdline() reads a task's arguments for audit's proctitle record,
+Yama's ptrace reports, loadpin and the msm and etnaviv GPU hang
+messages. Unlike /proc/pid/cmdline, which has only read anonymous
+memory since 7f7ccc2ccc2e ("proc: do not access cmdline nor environ
+from file-backed areas"), it still reads whatever the task has mapped
+at arg_start. That includes a file on a FUSE filesystem whose server
+can take as long as it likes to answer, and some of those readers are
+other tasks, or msm's hang recovery with gpu->lock held.
 
-Requeuing onto audit_queue on skb_clone() failure breaks the main queue
-path in kauditd_thread().  kauditd_send_multicast_skb() already ran via
-skb_hook before the clone.  Putting skb back on audit_queue and
-returning 0 leaves audit_queue non-empty, so wait_event_freezable()
-returns immediately and kauditd_thread() spins on the same record.  Even
-a single failed clone sends a duplicate multicast copy.
+Patch 1 passes FOLL_ANON, so get_cmdline() reads the same memory as
+/proc. This is the one for stable.
 
-v1 handled this cleanly: pass the clone to netlink_unicast(), keep skb
-for retries, and let a failed clone fall through as -EAGAIN to err_hook.
-For audit_queue, kauditd_retry_skb() moves the record to
-audit_retry_queue, which has no skb_hook, while rc is still cleared to 0
-so auditd_reset() is not called.  Keeping skb also avoids swapping skb
-and skb_tail on failure.
+Patch 2 drops FOLL_FORCE, which get_cmdline() only has because it was
+missed when 272ddc8b3735 ("proc: don't use FOLL_FORCE for reading
+cmdline and environment") dropped it from /proc.
 
-Thanks,
-Guicai
+For device mappings, patch 1 relies on "mm: do not call vm_ops->access
+with FOLL_ANON" from David's vm_ops->access series [1], but it doesn't
+need it to apply or build.
+
+[1] https://lore.kernel.org/r/20261122-access_shite-v2-1-808d8d2aa700@kernel.org
+
+Chris Down (2):
+  mm/util: don't let get_cmdline() stall on file-backed arguments
+  mm/util: drop FOLL_FORCE from get_cmdline()
+
+ mm/util.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+
+base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
+-- 
+2.56.1
+
