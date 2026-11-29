@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795941961;
-	b=EMOHxF0TKfjA9ZGp7/Mz+fM6eSD5aWOVHYqe7Dy23V3MWIhWGydekL42cStXwVemy78R
-	 yDVMSVKO3kre9+DnEEkQT8tiPiVG7Jrq8zP9UnTkvMbf5xlYV6WHVHPYJiGfnFJbVNdek
-	 NONTTH3lC7+jhHWa2gR40AQ+wyWsQyaxd/yc27WZMh5v8DnjF70XyGAvh0J3F5QcLzIpS
-	 J53H2aAIrCm/RgEQJ/6CMJQtAli2XM/LtaOqHYkVLDYYlBUmexqhQGN8PZG5gtMYnfmA2
-	 MhBeI3z8wO91+YDG+k/UVAi6A1MTKSj4JKrSCkcE15RVkYODOQwHkHpj9hhH+emIcrA==
+	t=1795945450;
+	b=wWZ+9GQY6OyH/k3IWYghAlkjWKxH7/+IaWOIdslxsdfwsS8ejjOPCPTfLjIVHfl9SlD1
+	 v6E+HSf1NqpxHIM2TMucg8QzH1JXuge0yG3XQ3SGPv/sfQlZUNvAxftRgpXAWmjGtPoVK
+	 tQy1FTyuVWf74aSZpn3nKkj0oJ+ObdcPHBeRY9LX9XpWwAbrCYG6IcUVGF97D6tHB7jBq
+	 mvyb1IM7+YbnxS9olXtjuoxT8i4XhGtx8GxM567iyuCPS1YgiRhCEU/p26FOd7jb0ne5V
+	 xBnIHB/kTmQYND50A/swEKH5tJRyXm9+s35ln2D+eUoi4eSJ8Z6zcEOE4hOLg3hXX2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795941961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945450;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=eo7U2FbnxS53nD69A1zV7ucNbyAlXOqAqRxbzjv8iNU=;
-	b=PEPzuiEGDUA3walPBW8b1T7lFjtdbx2SzUh573FTUvzwaW34US/c3mSTJ2FEOes95Xgp
-	 1eaDHU+8cAEk0ArbQo1TSvfX15+pBLaUD+xFGU/l2MuT89/+vkUizgu1QqpW/8KrxT+VP
-	 qnqyytx9mWhY1OjQsp+qGEdg/E0ZfGiWwiOL+ISlcX186X354HuSaa2LwbmrALvjkVCIr
-	 JT77KAcJpCVFYkcaMzl3GThL9XjzYSxSJYMTkGJNxsPoYfknLiYxsdke5zYeCSz5fHzOs
-	 nArwEzR5kqUwpfyrzaRxd5TzVBcc15Df3aUf+TsQp3m0kCv+iqcHyRt5fAKOR7aOIkw==
+	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
+	b=N5TZEUOD79eYMa9Htcqh/0DAJ9UFRc4/T1AS0uy8aaWFJCxxkdS70SWLIcwLWnXuU4ed
+	 g6eCPIFcALiN06ZSJ7rXqMAc2/d9ntkcjje6iyFsOh6t2lM8s1XbnMVRuyU6sXf2U8Ec2
+	 jzaPRmyeMPHGA3uIzoBaGsD0MlsOXjzf0Z0SUw9KQSUgt3w2XgZ3aJDWQpDTqXUTZm1Of
+	 SGR00QWPnSvL2v7321p1cRPfWAE9aM6fRU1/uGM3vSQqUV6wUt2WmG53h5sF5WFOfCIuz
+	 7qRlG353N4AoZ4nh6uuI4WXTMlbgTwnUQy5kOUMewKhN2rgjP8f0nib1uPf3jziIJrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGACdhW4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+7FeHp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A54F606A31C;
-	Sun, 29 Nov 2026 08:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E06606A32A;
+	Sun, 29 Nov 2026 09:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGACdhW4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6BF1F00898;
-	Sun, 29 Nov 2026 08:45:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+7FeHp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D211F000C1;
+	Sun, 29 Nov 2026 09:44:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795941961;
-	bh=eo7U2FbnxS53nD69A1zV7ucNbyAlXOqAqRxbzjv8iNU=;
+	s=k20260515; t=1795945449;
+	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VGACdhW4CUkzvGLctZCduKKCNHrzq3vEElABCOoWu2OvGq49ISNd4dgEqcbYCjoVf
-	 Vj8o6VfFNn8LG0QDZ+jGqHQizHfYEUHI6rvS4NeTFYpiPsiD5k9Nk7Ee6wLzsqFEXP
-	 HkUM1mkHvo1lAAN69FoegMVc/zOW3g7spTY1XdReKjuGYpSNbf/DjuAZZwNf/EQoAx
-	 An6Kyj35hvFJslpgDYkaitfbaky86k8Cy5o2W7PNIo9sK+7CcEhkh1oS7RT8JjFK2B
-	 BpWqEwlS3X+QwF9P3yRzTJQErdLvxImsDBYF6aouNmy3A8Xb+67pXK3WU28kWTiqff
-	 W5IBYc5t4kEvQ==
-Message-ID: <c182f78c-49b7-4526-a3ef-fd56c1b12c0e@kernel.org>
-Date: Sun, 29 Nov 2026 09:45:53 +0100
+	b=cO+7FeHpVC+K1/qOYHjMGJJnQ9OHTS6ov46oy7TTpzJHeb36emTIV3HG283ePqBTK
+	 J6fBswN4h7uBvFX2olTQll1Nd0EJFD0+3PMb0Dfee78Ec37yGVknvk9fg4juJzMlpG
+	 By4i6t/7A+iXjkA0RE3Q9hwScFdGPVpvQoMKgpP4xxX8Lb76yFObmVlw6tjh2tdhrN
+	 m4CiqGkyekpWXzT6EgFPs4GagJKX0zRLT8w45Rb8Zxz7IOM6oqfU2mboHly04mVgkz
+	 q5dMOrnR2jdvZadB6b4F9kDgdreDIrmxFQDq/+PSEURSPn9d6A/a1d1t7et654n6Hh
+	 VuqrOukyELe1A==
+Message-ID: <cd105eca-aec9-4310-8479-4e33cee1f6de@kernel.org>
+Date: Sun, 29 Nov 2026 10:44:00 +0100
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/util: don't let get_cmdline() stall on file-backed
- arguments
+Subject: Re: [PATCH 2/2] mm/util: drop FOLL_FORCE from get_cmdline()
 To: Chris Down <chris@chrisdown.name>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
@@ -63,7 +62,7 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
  Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
 References: <cover.1795891579.git.chris@chrisdown.name>
- <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
+ <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,145 +109,35 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
+In-Reply-To: <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/29/26 06:51, Chris Down wrote:
-> get_cmdline() reads a task's arguments with access_process_vm(), and
-> in the setproctitle() case reads on into its environment. Since
-> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
-> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
-> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
-> was left alone and still faults in whatever is mapped there.
+> get_cmdline() passes FOLL_FORCE, so it reads a task's arguments even
+> after the task has made them unreadable with mprotect(PROT_NONE).
 > 
-> The task decides what is mapped at arg_start. It can mmap() a file
-> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
-> needs no capability. If that file is on a FUSE filesystem whose server
-> the user runs, the read blocks for as long as the server holds back
-> the reply.
+> It has done that from the start, because access_process_vm() used to
+> imply force, and commit f307ab6dcea0 ("mm: replace access_process_vm()
+> write parameter with gup_flags") only made that explicit. Right after
+> that, commit 272ddc8b3735 ("proc: don't use FOLL_FORCE for reading
+> cmdline and environment") dropped it again for /proc/pid/cmdline and
+> /proc/pid/environ, but get_cmdline() was missed.
 > 
-> That matters when the reader is somebody else. Yama reads the target's
-> command line when it reports a denied ptrace attach, and the msm and
-> etnaviv drivers read the command line of the task whose job hung the
-> GPU from their hang recovery path, msm with gpu->lock held. So the
-> task that hung the GPU can also hold up the recovery.
-> 
-> For example, take a FUSE server that waits three seconds before it
-> answers a read, and an unprivileged task that maps a file from it and
-> points arg_start there. When another of the user's tasks tries to
-> attach to it and Yama denies the attach, ptrace() takes the full three
-> seconds to fail:
-> 
->     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
->     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
-> 
-> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
-> memory as /proc/pid/cmdline. A task whose arguments are not in
-> anonymous memory gets an empty command line (audit logs
-> proctitle=(null)), as /proc already shows it. The task decides what
-> its arguments say anyway, so this doesn't let it hide anything from
-> audit. With this applied, the attach above fails straight away.
-> 
-> This doesn't help device mappings with a vm_ops->access handler. GUP
-> already refuses those, and __access_remote_vm() then falls back to
-> ->access whatever the flags. [1] stops that fallback for FOLL_ANON,
-> and with both applied get_cmdline() no longer reaches device memory
-> either.
-> 
-> [1]: https://lore.kernel.org/r/20261122-access_shite-v2-1-808d8d2aa700@kernel.org
-> 
-> Fixes: 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from file-backed areas")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  mm/util.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/util.c b/mm/util.c
-> index 338f259b0035..c250aa088046 100644
-> --- a/mm/util.c
-> +++ b/mm/util.c
-> @@ -1048,7 +1048,8 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
->  	if (len > buflen)
->  		len = buflen;
->  
-> -	res = access_process_vm(task, arg_start, buffer, len, FOLL_FORCE);
-> +	res = access_process_vm(task, arg_start, buffer, len,
-> +				FOLL_FORCE | FOLL_ANON);
->  
->  	/*
->  	 * If the nul at the end of args has been overwritten, then
-> @@ -1064,7 +1065,7 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
->  				len = buflen - res;
->  			res += access_process_vm(task, env_start,
->  						 buffer+res, len,
-> -						 FOLL_FORCE);
-> +						 FOLL_FORCE | FOLL_ANON);
->  			res = strnlen(buffer, res);
->  		}
->  	}
+> None of the callers of get_cmdline() are debuggers, and there is no
+> reason for audit or Yama to see arguments that the task itself can't
+> read. Let's drop FOLL_FORCE, which leaves get_cmdline() with the same
+> flags as /proc/pid/cmdline.
 
-I was about to send out the following in a bigger batch I was preparing:
+That will now match what we do in get_mm_cmdline(), and I think not using
+FOLL_FORCE would be great. Thanks!
 
-commit 43092c5d9f6e0f10eb8ad761436dcbc14b043743
-Author: Chris Mason <mason@kernel.org>
-Date:   Wed Nov 18 22:16:20 2026 +0100
-
-    mm: read only anonymous memory in get_cmdline()
-
-    get_cmdline() returns internally what /proc/<pid>/cmdline would expose
-    to user space. Both implementations are separate (which should probably
-    be cleaned up at some point). Commit 7f7ccc2ccc2e ("proc: do not access
-    cmdline nor environ from file-backed areas") restricted only the procfs
-    implementation to anonymous memory, and missed get_cmdline().
-
-    Consequently, other subsystems that read the command line of another
-    task through get_cmdline(), such as Yama, can get stuck in an
-    uninterruptible sleep if the command line is backed by a file, for
-    example on FUSE.
-
-    Let's fix it by passing FOLL_ANON in get_cmdline() as well.
-
-    This can change the command line reported by various subsystems,
-    primarily in audit records or logs. /proc/<pid>/cmdline has behaved
-    like this since v4.17, and the task controls its command line anyway, so
-    it's not really bad if this interface fails in more (uncommon) scenarios.
-
-    This has medium urgency, as unprivileged users can trigger it using FUSE.
-
-    Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Chris Mason <mason@kernel.org>
-    [ david: simplify description, drop comment ]
-    Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-diff --git a/mm/util.c b/mm/util.c
-index 338f259b00351..c250aa088046d 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1048,7 +1048,8 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-        if (len > buflen)
-                len = buflen;
-
--       res = access_process_vm(task, arg_start, buffer, len, FOLL_FORCE);
-+       res = access_process_vm(task, arg_start, buffer, len,
-+                               FOLL_FORCE | FOLL_ANON);
-
-        /*
-         * If the nul at the end of args has been overwritten, then
-@@ -1064,7 +1065,7 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-                                len = buflen - res;
-                        res += access_process_vm(task, env_start,
-                                                 buffer+res, len,
--                                                FOLL_FORCE);
-+                                                FOLL_FORCE | FOLL_ANON);
-                        res = strnlen(buffer, res);
-                }
-        }
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 
-Guess which commit description I prefer ;)
+I do wonder if there would be a way to have both functions share a common core
+helper. Not completely trivial I guess.
+
 
 -- 
 Cheers,
