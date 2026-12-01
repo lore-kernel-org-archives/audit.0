@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945450;
-	b=wWZ+9GQY6OyH/k3IWYghAlkjWKxH7/+IaWOIdslxsdfwsS8ejjOPCPTfLjIVHfl9SlD1
-	 v6E+HSf1NqpxHIM2TMucg8QzH1JXuge0yG3XQ3SGPv/sfQlZUNvAxftRgpXAWmjGtPoVK
-	 tQy1FTyuVWf74aSZpn3nKkj0oJ+ObdcPHBeRY9LX9XpWwAbrCYG6IcUVGF97D6tHB7jBq
-	 mvyb1IM7+YbnxS9olXtjuoxT8i4XhGtx8GxM567iyuCPS1YgiRhCEU/p26FOd7jb0ne5V
-	 xBnIHB/kTmQYND50A/swEKH5tJRyXm9+s35ln2D+eUoi4eSJ8Z6zcEOE4hOLg3hXX2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945450;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
-	b=N5TZEUOD79eYMa9Htcqh/0DAJ9UFRc4/T1AS0uy8aaWFJCxxkdS70SWLIcwLWnXuU4ed
-	 g6eCPIFcALiN06ZSJ7rXqMAc2/d9ntkcjje6iyFsOh6t2lM8s1XbnMVRuyU6sXf2U8Ec2
-	 jzaPRmyeMPHGA3uIzoBaGsD0MlsOXjzf0Z0SUw9KQSUgt3w2XgZ3aJDWQpDTqXUTZm1Of
-	 SGR00QWPnSvL2v7321p1cRPfWAE9aM6fRU1/uGM3vSQqUV6wUt2WmG53h5sF5WFOfCIuz
-	 7qRlG353N4AoZ4nh6uuI4WXTMlbgTwnUQy5kOUMewKhN2rgjP8f0nib1uPf3jziIJrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+7FeHp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796085722;
+	b=u5iRpkjVBVfWmt7k9TEss2NVKKo3dtBVIAY/8yH0I22FRNhlMQ30UmcV4Kvg7at/zEXG
+	 MtM+d5tS23l0UAMpGmOBvl0yDD30lyPgBm7hHoNQiUj3C9qY6EHrlTT0JAjUO1VSdD8cv
+	 E2o++8r4raSCOcX/vJ0tHj1dz2+Md3tKyPK8gd8S5CmjGNe4yJV59rPLuzlttL8lfxY7N
+	 2MgmMC/c/685wvVETvCVXXEPtbLzD+3wJ2ITETpTzw4L6lxeu9w/Wn2ydK6juYN2cwSQP
+	 LOBt2UBvvASvkvHOFGnrVp+H5Wr5XBqQ9yMjf5J0dG7bqffGBenUFl0LE//xIh0YaQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085722;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FEh/yFxqcIFQPklN+U4zn9xz+QZO1s4KJ2jipYMWnAI=;
+	b=jUepQh5zk2B2QLyWuO5dJnZu+m8QsrSMxaQD6h05eyWwBgiljxaKfjZUabPkvrIYjK39
+	 RgHccNr+e6V4C4IwC2+AiJYpiO07N9xoS5rAA2Ep+lumho64OYAyV40oRh1UE5IStX94k
+	 RCpvaWwWgtweZSgqjSoGQk5YdfDW+BsjfWz5D4HBM4fUltAoJWS+egaYpbEITrTabF438
+	 qmiOFrA8r/OWhV/i1E0+U8MB521Z+BgMt8beMFN7ypbjFbPmVT6NCtiSfMx/qvkraDDKn
+	 SpszTa0rMeItV7iGU39M6IJTKWXYUlZm8ys2smuelWRc7QMg0E6srC0EGcETpdPgrKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="GglvV/d0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E06606A32A;
-	Sun, 29 Nov 2026 09:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531E9606A31A
+	for <audit@vger.kernel.org>; Tue,  1 Dec 2026 00:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 531E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cO+7FeHp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D211F000C1;
-	Sun, 29 Nov 2026 09:44:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795945449;
-	bh=/gJ3/KYwQIccGCEkwqOOp4/qL3uKYGb4xChcwrqC74A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cO+7FeHpVC+K1/qOYHjMGJJnQ9OHTS6ov46oy7TTpzJHeb36emTIV3HG283ePqBTK
-	 J6fBswN4h7uBvFX2olTQll1Nd0EJFD0+3PMb0Dfee78Ec37yGVknvk9fg4juJzMlpG
-	 By4i6t/7A+iXjkA0RE3Q9hwScFdGPVpvQoMKgpP4xxX8Lb76yFObmVlw6tjh2tdhrN
-	 m4CiqGkyekpWXzT6EgFPs4GagJKX0zRLT8w45Rb8Zxz7IOM6oqfU2mboHly04mVgkz
-	 q5dMOrnR2jdvZadB6b4F9kDgdreDIrmxFQDq/+PSEURSPn9d6A/a1d1t7et654n6Hh
-	 VuqrOukyELe1A==
-Message-ID: <cd105eca-aec9-4310-8479-4e33cee1f6de@kernel.org>
-Date: Sun, 29 Nov 2026 10:44:00 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=GglvV/d0
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f020d0169eso55051085ad.0
+        for <audit@vger.kernel.org>; Mon, 30 Nov 2026 16:42:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796085722; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RQU5YEeYgr0mZe0BlsmGpUqeNLqNZd5Z6394YTCTt/u0cMp3P9St7sQBbyae6hDmUw
+         F0XJPvW11o4u0nl/IP/ZG41ANjN8geseXQmkbMjBGP6k+QVx2bcBjlYRzUvdRO7yX4z6
+         j+2aAD2elUiywMJ/rIJHJaqugLtfHBvjjd11D/jdCk1januiQIG7YYrUGyEoFRuJSreM
+         9wQ9iiM8Pg+d02tENYhQa+/+M0O5Es9U7ep3k/+9JNuALPCtViKEhsegVh1nsQakK4Ik
+         WrFgov0ZLWtLup6iKfVtkLKAWFN9BlkqrM9RbQB0yby0ye2Xptw/haxgcE4reepLbfot
+         0kTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FEh/yFxqcIFQPklN+U4zn9xz+QZO1s4KJ2jipYMWnAI=;
+        fh=AFIVKr55pN6M84qkfP8uj+h2HA1Bzoy+xGKECAqONwA=;
+        b=lgJPkvYt0U7rETb8jkm27rxgWNLBDp+KZ4wcJ8kGK96JkSOuNcUQnEkwaenQ+3Rkh2
+         yOZEVUXgDy6NMDkMdlr+wNeTgkg87jr1MFpgI5XUFS12/5I3j3Y6sr8gTmYUN3n8Q121
+         3nnqo9Bq48S6dbYXPodSjBtNgd8woSGwkJG7Y+CB7Osrz16+ZXraDaIc1duw0sC+56pP
+         5YVfu4oqjmEaiFdm4WNKDV0x3CKN7lR3vcaYAxGDV3zMxUlO+aESrSJw9duwPEOWbdt1
+         FrjWan4tYcOjiGcwJeQ+2k5VbuyjUfNn6rmJ3aj3w4/sKtHspgNK+ZnVcxtuZs7ZUC8W
+         t3vQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796085722; x=1796690522; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FEh/yFxqcIFQPklN+U4zn9xz+QZO1s4KJ2jipYMWnAI=;
+        b=GglvV/d02x6bk9vDLj8/+y/CWKL4g+cpEqgIQqZuAPE2GjYBq05OFDth0NEsc1dRSX
+         6lOr6MWUgyFhNK5qAlIrVsA+aVF/UL/IpFKHsgUhKDHgx2hRNSJl5Wmd4Q7w7YVYmMqg
+         QHn63rkhrqYRIA4DZthCyd/Jx3tbYZDjnre3sQ0mULlJ29eb4UvocGcfpTHeWzip8JCd
+         QBDLkElv3dhrtZAbOOMmWhBPm2O30mf8UDEcNAVBn6CyAv1SzcxHR0edONkKebnBEvSb
+         iy6/kUWB/J32nkWsgRNNJJVpGFPPEqGTkJ3DAXhRA1VEGPRrkpBW0M7tX8Xn4I+8BDeC
+         P3vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796085722; x=1796690522;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FEh/yFxqcIFQPklN+U4zn9xz+QZO1s4KJ2jipYMWnAI=;
+        b=QAz78jzb2xaJ+L0OyCCsGWacoGmRtPZi+hOb0l/SyGhKuTIKo0i9X7ntuFJT/KQ5eS
+         kL27KpLOH0tR0NNMSAW3Pyx1cDsB9YEFVUylYWR6q4uY+v8Y3ooxzTfhKZwLfywPXnY9
+         5UQO5Bw7yT8UdfxL0UY46jyU4k1YQ+aOKrZT/HYPTjA4KoegZKA4nHXVb7PmYmflHZPa
+         +X7UlPXPmdoBys3/qYVLeU1BArsURvA9cWECyU8FXQdKKvIzBUxUEvYS/qCE3jwMWwwy
+         tWl4YbHKe9dd+6wrdxQHqWk6AnhsXoudOu+0UtgsQjAqOwkwF/njRXBKsMqs5ylM4gJk
+         2IKg==
+X-Forwarded-Encrypted: i=1; AL+hErEWi9mtMxT80fgMUdTijvOE/pAEL3p60yQwbJOMep5IwNeb7P+i2Nh/197hMQG0hbPwNm0DXQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vYe2vWlg5aehS8B4o90yrjdZ3B7R/+8uDRv68Cu/i2xHnkGVR
+	IP9qoiqnSFqlJKn2b9pAgLpDdo9QZVujPTyGS0aqrP0M0Y/8I6U+NEEkj4nXhX2IfsXyFHBP4Ov
+	wq1NorURGFv7ORE0dSKoM1V+AdqL8djH6Py/ZeOY9
+X-Gm-Gg: AZFdTZdupvjvunZXKn0m5U50o3zRqxsmjJu08btpz/HPUlVQACfso7HtMkypJ2L5lUV
+	9FesdOz1Bl4ru4dqbJYang3ObWmLZTEDYExLlBb8tc5zt0KmOBjNEv9mlu0Kn3CvDEfCfxgJbr9
+	xhQgMe4fEJaiCim0YCHPtj3YOkaEEMc7tOclaOfW4UMt9Gvc37nMMASP+Tv70eH1ekFApwawtID
+	eSiwB9K30xvKGV8URtLUSAGgtWfopOP9li/qEi6bDEgfFcahWDUjHlJf9FDV2K7oAb349Bq+B5m
+	AtRKOhMI+gJlvUvEsEmVzOuDlvalCDgNrE0v/XSYHRFbXyU+8QBOQ+xxOkLSamiX5W0Bunq/7vj
+	u7flDBGPQxfAlxex/NiY0O6y6gSc367gRsisHc7UyNs6XaRAl0E+gKlf9/qgR0y/NxC5r
+X-Received: by 2002:a17:903:19e7:b0:2ef:e044:290c with SMTP id
+ d9443c01a7336-2f03f1a1bd7mr364034095ad.25.1796085721666; Mon, 30 Nov 2026
+ 16:42:01 -0800 (PST)
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -51,95 +104,38 @@ List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/util: drop FOLL_FORCE from get_cmdline()
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
-References: <cover.1795891579.git.chris@chrisdown.name>
- <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <ee6684aab8419d0d4c7484673194b61c05bfd388.1795891579.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261110122939.45373-1-jiangjiehua1@huawei.com>
+ <avMXzjF9hIcTVc9c@chamomile> <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
+In-Reply-To: <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 30 Nov 2026 19:41:48 -0500
+X-Gm-Features: Aa3M54q-6ZZlJzCLGZWUa15PxgNO-n8FphAktwOkP_NJk9_uWD0oVLMIudXDNig
+Message-ID: <CAHC9VhTQZ9iK1xSEzbT=8eOKDWhL8nw=i2tfLBXqvHgOGuTqtQ@mail.gmail.com>
+Subject: Re: [PATCH] audit: fix incomplete NETFILTER_PKT records and return void
+To: "jiangjiehua (A)" <jiangjiehua1@huawei.com>
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>, audit@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Eric Paris <eparis@redhat.com>, 
+	Ricardo Robaina <rrobaina@redhat.com>, Florian Westphal <fw@strlen.de>, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, zhangchangzhong@huawei.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/29/26 06:51, Chris Down wrote:
-> get_cmdline() passes FOLL_FORCE, so it reads a task's arguments even
-> after the task has made them unreadable with mprotect(PROT_NONE).
-> 
-> It has done that from the start, because access_process_vm() used to
-> imply force, and commit f307ab6dcea0 ("mm: replace access_process_vm()
-> write parameter with gup_flags") only made that explicit. Right after
-> that, commit 272ddc8b3735 ("proc: don't use FOLL_FORCE for reading
-> cmdline and environment") dropped it again for /proc/pid/cmdline and
-> /proc/pid/environ, but get_cmdline() was missed.
-> 
-> None of the callers of get_cmdline() are debuggers, and there is no
-> reason for audit or Yama to see arguments that the task itself can't
-> read. Let's drop FOLL_FORCE, which leaves get_cmdline() with the same
-> flags as /proc/pid/cmdline.
+On Tue, Nov 17, 2026 at 8:35=E2=80=AFAM jiangjiehua (A) <jiangjiehua1@huawe=
+i.com> wrote:
+>
+> Separately, I changed the unknown protocol placeholder from "?" to "-1"
+> because ausearch parses proto=3D? as proto=3Dip (strtoul("?") returns 0, =
+and
+> protocol 0 is "ip").
 
-That will now match what we do in get_mm_cmdline(), and I think not using
-FOLL_FORCE would be great. Thanks!
+We should keep the kernel as-is with respect to "proto=3D?" when the
+kernel is not able to determine the transport/upper-level protocol as
+that is audit convention.  From your description, I would suggest that
+the ausearch behavior is a userspace bug; have you tried reporting it
+to the audit userspace mailing list?
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+https://lists.linux-audit.osci.io/archives/list/linux-audit@lists.linux-aud=
+it.osci.io
 
-
-I do wonder if there would be a way to have both functions share a common core
-helper. Not completely trivial I guess.
-
-
--- 
-Cheers,
-
-David
+--=20
+paul-moore.com
