@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796087326;
-	b=tT+nPO3325FS/lcwLs76H2MjqCfBduxMkdV6o5B81z8flus8tasRK089zEVKvgVH/PDp
-	 rqdh8uKMC2H7ytAyzJrqRmdhsOSGTyFk3zwnR03girZT1HGSNYwYb6yA16vAOmMiME8I0
-	 Vvc05omO5K/5DoOE4i1O7tnb/S3Pk+xhUGkNquvQ6B6h3E6gR2CEB62rF0UR3A3BiJ9lF
-	 0Z/Wac1x/TSwbfxZHf10FzxYCzOP6tOj7RaEnQqz7aTlk/hLB5VkyHGHQlAizQbbk4iCa
-	 VHVefeN/kK1NJaUN3chdFRNQSWGwT4lVfbyayQipyOCZQLbsgVlv+mrWtlJi2iRdNXA==
+	t=1796159726;
+	b=StpI+M/Spb37Y4VVX0xcSVYEWSKNFBOgWVEXkY7c2yd+Whlf6j4ly0HM3hq8nhrgfu4M
+	 sKf6GjE1I4/wXmeJ+ve3bBpy9kOIxgx3P4Me5nvA6CPamwbn0/ebXTXx/KGTQW/uflnef
+	 aNYT54pvkO1bgw3g8EAJuX6yj2bktnmVwz8RmJZHGUhiYCCuoRIFp7jqcrfAjSDwsc8Q4
+	 QeKC1KZT0ARLyIb4nHd4Lo+EOJPeN+rL5JWMbRSzabg8rQ6i+FgoGMoTsFzFEbXjeijf6
+	 x4uST449RltV+DTlKHN6cUVY/D27ndmVCdvCo5KeaqVseLNTEYuntn6O2AR2i40Icmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159726;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
-	b=1f0by541vvbKzy0zXDV7Ck8M+isSvatBwwvh/m5DvK8tYIjYIQah4SKNgpdKK2I7VFiJ
-	 x8+vc5EUFziLlBzmjHksT3gXPUEv+BroiiAdGuPDDl21M2p8iYGSA87+Mm/N8xxolAamd
-	 J3Zw5buBZiFTcFCpwwQXiwK0xhlhmCWHv17YI3W+3dPOP3m6fxCQ1Hl4Z+7ntH2v+nQjy
-	 h9eesidnpxbCHjX1Ba7Wbi1D/7iq/st5/t75rri7IqeOsGNfKxyFP0JlHQ/gx9zXkeJ6v
-	 My80n2WG2BZMMfZGAcrBDoHwRzZu9f9bpc/Cfnue+ZUlLDcjN6N0EQ1q9tomtFtzEQg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+f7OYYMYJAyjx3YKgZ61h4dYMbYPDUWMnOw20pF05jw=;
+	b=ZEb/CQnnL4DS40qIYCaFedR+WGWTBDZn1VcDZKUoGktmkxV1w+1i38uampRG+abkABD3
+	 RJETNaop27rwxoXsKZOXXnx8kjAGRKfd/snnBDfavDjg22uTmgAFZVYiW9LEW4THD/UqZ
+	 vg10c+963w1ub1ylvXfr4+I+YL/q4JRWhF3iWp8rXNy6izw4kXJSfkrNjheIwgxM4Zsx9
+	 G/nIZCpb4BGjIC7dbIYh7TSBE1/e97lC3IQYaDz3aT1oYPb56qx71Vf0abIqpAcNQHHvu
+	 lkcoSIDyzMysadB5nsmo+KRfT+7t7mw/Jd+UhMpaVqXHdeq73EqJMzYouxZynISkWAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=paul-moore.com;
 	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SFcEaFwF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=OrnLyNah;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7358D606A320
-	for <audit@vger.kernel.org>; Tue,  1 Dec 2026 01:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7358D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DAA606A31A
+	for <audit@vger.kernel.org>; Tue,  1 Dec 2026 21:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DAA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SFcEaFwF
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so5878129b3a.1
-        for <audit@vger.kernel.org>; Mon, 30 Nov 2026 17:08:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796087326; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=OrnLyNah
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso5865474a91.0
+        for <audit@vger.kernel.org>; Tue, 01 Dec 2026 13:15:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796159725; cv=none;
         d=google.com; s=arc-20260327;
-        b=mSWAkeAJNDG4yqedp7zEUm/5Ud0znxtCa2ZFolkxoJYKHA1pA9iTcbzcbZl6ybyODd
-         867oXtv6LAT+4aEWqcq2A8vBQN1pv0DhNS116z0xxTLLMIE6BIqUwGpNrVVM1836a98t
-         pFiOnuRr6uMjttmO+DyWLmlUY0vzJEzjFaleVw98Kgk+lZ7vXXmmxzbJrMLEKTzr3caF
-         QU95Ku4tru0BAT0A892OCpuFq/q+bddQiZm1gK7EaAWpgrTmO3ejKih+ql8iYdXBT6rs
-         VUr9Zoq6U4G0hgTut3SrW3q1fIeXejZuExMTN1DA1HzHp7tlPfRe56BsmQYfG1QHRNF3
-         WJjg==
+        b=aakmo136lk35l5da5TpR6Tx0OBDzUZw1IBqz/GBjwCRlpwgoIA0Dpj3xd63FqCLUcm
+         BLU8UQORsX8x7FPczbWZIbZpJQRtDPNcG2lX2X55G3GvZSBrfLYh0SN3Tn0qNMQqcIWf
+         TgFnA/AC4XwCoxL+/LbAwYhiorrtpWGBtF8k0RItHXepwm7SYXmdGkpYnauRAKnQWOtM
+         U72392/OKCQ6P5lACIwkFxOFfy1XCna45a2nShQTcoifUKByCOTIF/IhyAynmFqOKCk6
+         yU5XaJGwcXO88gVr/QzVfID5A+gu8NTHZVgBiJ2xNijf3za5LsQLTsnLr02l77v9KKUu
+         rnOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
-        fh=VPPzh+0TA0UtBEoAfLwoBGq+90AEFPhKN2+ErbULvhE=;
-        b=rl3RRSEVS0f3HMYtBxhzuYLpgtjTiBwcNGOpi7bMgHo91KTzslC/5yiBE9loWtbjl6
-         k6hplutrKobto+QrOjc0DVK0eg+uPp5axKxYeJLVSZgnVVqahZrP70Ar/+LHKTpqh5AK
-         F+OSlKHMpXWOR5JZOi9rAGGinefZJTGaNoZtmLRh03hP2WtFiXkgwFs1wuh+0C1IG7bk
-         GCsX6wwBSIcJc3oMaOvhqc5Oqu7XaHnZYqMOZttiakeRYcUgtMKR25Q50atoLWR3fXez
-         TZtOZKqlplg4rr41/i2eCVyMPcXgCNjCeMGVcsmUYbQz2/miY/Dw3XPyfIZSjqI2aJ/5
-         VrqA==;
+        bh=+f7OYYMYJAyjx3YKgZ61h4dYMbYPDUWMnOw20pF05jw=;
+        fh=seWg4BCH9tljWulEaULVCr6dGxA058A47/JbZaSc7mA=;
+        b=LgcKn9LRD4GJaYGI0nauN26S71DbCC52/XowlROR2CVwDFY9sVjEcvR+r/9MfHGfql
+         odqf1r22XYiJyY+OEXscg2p3t2JsBMr9C7ITjYrMHrXXpQVwDnB2Ssz74NmIZnYaCvRf
+         yRIkMfeHzKr4msN0BjNhO6bDbqTwASODsNtcJQhAbdwodDOt329iuAUS46rLFc3oGlWW
+         6NJa5ppi2SMysU9EkVv4TZEY9bPgrhtH2jThYUi5U1j0xXu9Ohbu3fGy5F5xs4wPpsCV
+         CG0uU3zlantJqyj3E5O0MyLnkwJi3zDqtb/K9aulZjZ8qaEv75m7G+5ramXTSDE6Xvcw
+         AXiw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796087326; x=1796692126; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796159725; x=1796764525; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
-        b=SFcEaFwFF4qFJNq758SBD6w1J0kAjRKmTCHPvC1SRulqhDdbSteg5stNBUWCkG5Gcc
-         JRUosnNTq3Ef4HXL+gULQvlDqsBB/odW49VMiUvLFohs2z+nOEMWGljkrEpXTisDUhts
-         6HVR5gwkAXkYMmlki3lwvNdMX5Fa/JHx//0HFKsoNf2ajOMd/YQcakivT6YojCsrKo2z
-         KIiLaNFbhDaCbMCLbdpYWwUefcAlci0BIwbdS96FDi+3IxmXLqdjVZwZz67bCSLo51tq
-         q5+Ih2+j64fptPInwHxQR6VjA3wxPDUNkjLdrg5vqWUwKo6Jn3M4tfs9dZ/TjIMxSkRn
-         awog==
+        bh=+f7OYYMYJAyjx3YKgZ61h4dYMbYPDUWMnOw20pF05jw=;
+        b=OrnLyNahyQCz9NKFhX69tUem8QZ+4DItm/DbtGCpOLTOOQEioUOf/pAig2mF8C14nF
+         j26JxQhgFchHxdana72HIJUlayLJ6jOqfZfO/hhVtZ5oLd3Y7HcxvNE/HtBs5iweEZ5y
+         hV/daeMK4IWhfdohLMMoE81YFuMBekCJ2cdNuEPGQ58UFSycSwiaHvPR/dx5YtDK93Jb
+         eGDLAZ5N0ohyARsnGuuaSulkQJQJvsyqA+4LI6rZjTbu8khEKqqg4wBMtY3pJuLiDODP
+         dbzlJBqaKEoR1hM3XBp+NJPh6oIy340/OIoWxdHkDp2H27QOVKRmuguhYsQspA7HQKk3
+         shFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796087326; x=1796692126;
+        d=1e100.net; s=20260707; t=1796159725; x=1796764525;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
-        b=ljCNP8A7AleUzYvtnsffEzLlI7eW8JO586YfTWWzC7u1G6JgwDi9XoqmHv7v31EHpT
-         jh6bcOAHmIZdYq1uQ2jeefzGZh4j9agIu1o9iHfgWSKRSSL+Ng04oaV8P+Byu/KdimlH
-         wwGeRZB5sqniGIKQncM3lhnQp9pRIdXVlfoL3UZN57n6gJGb30EqbCe+rY9aRmzFoRBA
-         MPhP5Ramlw9oCByp9d2L4Rid5MZjNNcuEETW5dJo68OfT2R2LQ8WoR2olKKbhuUkrIfy
-         xRZLR6Hjf1gt+LoEf4mHFF1qkfHRJtII4AXP0Ka+qDeh9notuN2Lt3bj7m9VYvvz5Aux
-         Z2ug==
-X-Forwarded-Encrypted: i=1; AL+hErGbhqheU5BHUmAjLwfOGwefKhOqZ9qpSoFiOz4DrUviN3wjHO3/CoKkm5svW1nA7DqGWqHwcg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7p/I+8rEJxJ2TSYO/+anNouK1YXCCzS690rtLYBRIcGBCLGeg
-	IjpIoOPtiR0fvVC8mX8aJKMSzyBD6MsiFjvPN3BYGRuUlGaO9C2fPi+DTZm3fgBOImN7fqjiDZC
-	D0UOoCHfLMNuFKJFWkHudUsQKkI1GnpIUnqtES0ij
-X-Gm-Gg: AZFdTZd6jJ4J1+89kBImZqst/lKAZubwF15/Y95ji+Ea14y5/ROjJau2PfjvOqBGCa3
-	8LY9OTj8XgY4eIvHeqUZFUUnmpLKNGGDp1YJXclkFwmwFg+PX1Jf6NvnipidYKV27MISl/fgCTk
-	MzrwwdtFt1V1qz9Aq4QRSrxMYCYxip3vu3LHSzUa+VpcbNKDaJJiGDhDvJCRe+DcAN8Nyn6SDAO
-	IExwSqH9j22qCAzCD884sjADZJ5ET5MeWioUccA7H5klm4QABDgUnrkZfhN0iaS2Cu80UpvXbWn
-	YWhOXCitnbM3Mb4rP1RJHBrEcJ7mJ16r0W2oYqh41CnNXGq7rqe5SNRWPZecipnaaLfbsjTFAqK
-	Rz/rYyP0Rpgo/75a2fEF/CvOr3mfSqwsukbiuuKK6mpLkqnjRJv/ZV7qdbE/WGLl0/Inl
-X-Received: by 2002:a05:6a20:e347:b0:3e2:2234:62a with SMTP id
- adf61e73a8af0-4014c94eac3mr38882293637.55.1796087325721; Mon, 30 Nov 2026
- 17:08:45 -0800 (PST)
+        bh=+f7OYYMYJAyjx3YKgZ61h4dYMbYPDUWMnOw20pF05jw=;
+        b=yGTwkdiMb4mgG9ZwRSALgu/+esqFiKHkmeFu3B679BRD3qrcg8BVSSXc1mD1w7PwoR
+         RykClnbzovo+dmxrNY7nfNLhhX+ZpvdQT05y7DKitk6LB6doACtprMHnuOnJLC7nuYoO
+         TaHG1jki11Pjh/UHuhKrnOV7mUpY1vaNmb9qP+Ad9PTWs7aphDlAPKNysP1RiPhuVJua
+         9w+onUiD0pGhWrrvrtIJXSbORj450EFruZ9eKcUkPrZCbvjQrK5FSQw2TzJOqRa6LNU+
+         bdrEJlRNhp/wfhfhYJcCWA1/nOpUPXs/zOifNQXNqhvRSH4bKI4O0sNP0gNArQt+DekJ
+         D8gg==
+X-Gm-Message-State: APuU4Z/6c2SjTobfK2/pSxVQ2DdyYGKsSCQX0AkjszxzyoV1r0qHIOhU
+	pJIekoRUCR5Y9oXIXGMSA6rLuzTemA8SWQrkknqkmwzHIx68AbrIk9P6W/NtzPQTIkSoAn5KdNV
+	v4S6aotKlRLe7L+2Zd4mjXILOwTBxQuhc5mShYhLI
+X-Gm-Gg: AZFdTZfp2bzBpMv83KkWrPQipjLBGwysnKNXJRNvHvklQEBUoaRu02c/iDt4vnfc8bv
+	R48svm+78RXKxRO5f/b8jhILACnVsk8neUSM3Qu5RH3Mi0lHxD661TQhWT5PxkFHJOGv/tL2niU
+	LxA78ohDYLF1H2T7x6mbc1D+g1RULV/o49zLLB5WAsjUIbtOFBV7ad6SV5CdQRqemb4WoHOBW6h
+	L2BMpdONpwvfWY+9ir0yGt3DSNxnC3gVsDtV/GpN8UN2amsWTAXTIM2lpXW9+inaFBMDUfPG2TY
+	82yyY4RvKftWwWDcLPRAwuqOdaQw5AfpUctjmT2OKpmiDRnRZLeSTxi4E8KLuH4M55H3Pyxj2vn
+	zO0EUfP33G/r2Q1i9WTjRRyS+8oFA4tnGYbKUtjDqQ3tdkXG5hX36UQlpWZXxEuhIfp7u
+X-Received: by 2002:a17:90a:e7c2:b0:3b4:f983:e52b with SMTP id
+ 98e67ed59e1d1-3b4f983e5f7mr16255308a91.5.1796159724892; Tue, 01 Dec 2026
+ 13:15:24 -0800 (PST)
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -104,172 +103,94 @@ List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261110122939.45373-1-jiangjiehua1@huawei.com>
- <avMXzjF9hIcTVc9c@chamomile> <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
-In-Reply-To: <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
+References: <20261020125024.8550-1-ngocthang2710.1999@gmail.com> <b25c8d7bf9a0d0739ea12969633f1a21@paul-moore.com>
+In-Reply-To: <b25c8d7bf9a0d0739ea12969633f1a21@paul-moore.com>
 From: Paul Moore <paul@paul-moore.com>
-Date: Mon, 30 Nov 2026 20:08:33 -0500
-X-Gm-Features: Aa3M54pLV4SVl7btlSzD4znYBbWxSAQwOqWqSQVgKUGb5kV8VpzPpK-sN6utHk0
-Message-ID: <CAHC9VhQpcDmim8RhVTFf==4oTsHq0aaxq8F5ug6HgnNjRDAORg@mail.gmail.com>
-Subject: Re: [PATCH] audit: fix incomplete NETFILTER_PKT records and return void
-To: "jiangjiehua (A)" <jiangjiehua1@huawei.com>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, audit@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Eric Paris <eparis@redhat.com>, 
-	Ricardo Robaina <rrobaina@redhat.com>, Florian Westphal <fw@strlen.de>, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, zhangchangzhong@huawei.com
+Date: Tue, 1 Dec 2026 16:15:12 -0500
+X-Gm-Features: Aa3M54rXbWgJsvQoXN0ta7EcUcDCOrCCrU8dZCI-Qi7ux8nThwRO4WQnIniKUa8
+Message-ID: <CAHC9VhRHq2UDt5oCTVnUaVfxnVFdLDzTYCng6huQoOLmgTcQSw@mail.gmail.com>
+Subject: Re: [PATCH v2] audit: don't use the caller's root when it has no fs
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: audit@vger.kernel.org, sashiko-bot@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 17, 2026 at 8:35=E2=80=AFAM jiangjiehua (A) <jiangjiehua1@huawe=
-i.com> wrote:
->
-> Thanks for the review.
->
-> On 11/10/2026 9:10 PM, Pablo Neira Ayuso wrote:
-> > Hi,
+On Wed, Nov 4, 2026 at 3:07=E2=80=AFPM Paul Moore <paul@paul-moore.com> wro=
+te:
+> On Oct 20, 2026 sashiko-bot@kernel.org wrote:
 > >
-> > On Tue, Nov 10, 2026 at 08:29:39PM +0800, JiangJieHua wrote:
-> >> Commit f19590b07cb6 ("audit: add audit_log_nf_skb helper function") an=
-d
-> >> commit 15b0c43aa621 ("audit: include source and destination ports to
-> >> NETFILTER_PKT") introduced audit_log_nf_skb() and its transport header
-> >> parsing.
+> > audit_log_d_path() calls d_path(), which resolves the path relative to
+> > current->fs->root. do_exit() runs exit_fs() before exit_task_work(), so
+> > a deferred __fput() runs with current->fs =3D=3D NULL and d_path() oops=
+es:
 > >
-> > I guess conntrack is not enough in your scenario. How does your
-> > ruleset look like?
+> >   ima_file_free() -> ima_update_xattr() -> ima_calc_file_hash()
+> >     -> dentry_open() -> smack_file_open() -> smack_log()
+> >     -> common_lsm_audit() -> audit_log_d_path() -> d_path()
+> >     -> read_seqbegin(&current->fs->seq)
 > >
->
-> The main scenario is conntrack not being enabled. The ruleset is:
->
->      Bridge table: nat
->      Bridge chain: PREROUTING, entries: 1, policy: ACCEPT
->      -j AUDIT
->
->      table inet filter {
->              chain output {
->                   type filter hook output priority filter; policy accept;
->                   log level audit
->              }
->      }
->
-> Even with conntrack enabled, two cases are still affected:
-> - The bridge nat PREROUTING hook runs at priority -300, before conntrack
->     at -200.AUDIT sees the packet before conntrack has validated,
-> trimmed, or defragged it.
-> - Normal IPv6 packets with extension headers. ip6_rcv_core() sets
-> transport_header to the first extension header, and conntrack does not
-> update it. This makes skb_transport_offset() incorrect, so we read ports
-> from the wrong location.
->
-> > More comments below.
+> > Without an fs there is no root to be relative to, so log the absolute
+> > path with d_absolute_path() instead.
 > >
-> >> The helper returned early with -ENOMEM when skb_header_pointer() faile=
-d for
-> >> the network header, and the later port parsing did the same for the
-> >> transport header.  Such an early return skips the remaining fields, so=
- the
-> >> NETFILTER_PKT record is emitted with only "mark=3D" and without the ad=
-dress
-> >> and protocol fields.
-> >>
-> >> Log the address and protocol once the network header is available, and
-> >> route the error paths through placeholder logging: a missing network h=
-eader
-> >> logs "saddr=3D? daddr=3D? proto=3D-1", as the pre-refactoring callers =
-did, and a
-> >> transport header that cannot be read where one is expected logs
-> >> "sport=3D? dport=3D?".  The same "proto=3D-1" placeholder is used for =
-an
-> >> unknown bridge ethertype and an unknown nfproto, which previously prin=
+> > Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
+> > Closes: https://syzkaller.appspot.com/bug?extid=3D975ace299d6ba2eb1cea
+> > Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
+> > Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+> > ---
+> > Changes in v2 (Al Viro's review of v1, which patched d_path() itself):
+> > - d_path() is meant to be relative to the caller's root, which is
+> >   meaningless here, so leave it alone and fix the caller instead.
+> > - audit_log_d_path() uses d_absolute_path() when current->fs is NULL.
+> >
+> > Reproduced in QEMU (x86_64, KASAN, Smack+IMA+audit) with the syzbot C
+> > reproducer: without the patch the first exiting child hits a null-ptr-d=
+eref
+> > in d_path(); with it the reproducer runs to completion with no KASAN/Oo=
+ps,
+> > and the audit record still carries path=3D"...".
+> >
+> > Al, does this match what you had in mind? A final fput() in some unrela=
 ted
-> >> "proto=3D?".
-> >>
-> >> Validate the IP version and the IPv4 header length, since bridge packe=
-ts
-> >> can reach the audit hook without the receive path validating them.  Lo=
-cate
-> >> the transport header from the network header instead of relying on
-> >> skb_transport_offset(), which is not guaranteed to point at the transp=
-ort
-> >> header.  For IPv4, a non-first fragment or an unreadable transport hea=
-der
-> >> logs unknown ports; protocols without ports are unaffected.  For IPv6,=
- a
-> >> non-first fragment leaves proto at IPPROTO_FRAGMENT (44) and a negativ=
-e
-> >> offset from ipv6_skip_exthdr() means the extension header chain cannot=
- be
-> >> parsed; in both cases the transport header is not available, so keep t=
-he
-> >> addresses and protocol and do not log ports.
-> >>
-> >> Both callers ignore the return value (net/netfilter/nft_log.c and
-> >> net/netfilter/xt_AUDIT.c), so make the helper return void instead of
-> >> inventing error codes for a value nobody consumes.
-> >>
-> >> A packet whose network header cannot be read now logs:
-> >>
-> >>   before: mark=3D0x0
-> >>   after:  mark=3D0x0 saddr=3D? daddr=3D? proto=3D-1
-> > [...]
-> >> diff --git a/kernel/audit.c b/kernel/audit.c
-> >> index 631d6d4a23cf..c5997077a46b 100644
-> >> --- a/kernel/audit.c
-> >> +++ b/kernel/audit.c
-> >> @@ -2511,8 +2511,8 @@ void audit_log_path_denied(int type, const char =
-*operation)
-> >>      audit_log_end(ab);
-> >>  }
-> >>
-> >> -int audit_log_nf_skb(struct audit_buffer *ab,
-> >> -                 const struct sk_buff *skb, u8 nfproto)
-> >> +void audit_log_nf_skb(struct audit_buffer *ab,
-> >> +                  const struct sk_buff *skb, u8 nfproto)
-> >>  {
-> >>      /* find the IP protocol in the case of NFPROTO_BRIDGE */
-> >>      if (nfproto =3D=3D NFPROTO_BRIDGE) {
-> >> @@ -2532,24 +2532,32 @@ int audit_log_nf_skb(struct audit_buffer *ab,
-> >>      case NFPROTO_IPV4: {
-> >>              struct iphdr iph;
-> >>              const struct iphdr *ih;
-> >> +            int thoff;
-> >> +            bool frag;
-> >>
-> >>              ih =3D skb_header_pointer(skb, skb_network_offset(skb),
-> >>                                      sizeof(iph), &iph);
-> >>              if (!ih)
-> >> -                    return -ENOMEM;
-> >> +                    goto unknown_proto;
-> >> +            if (ih->version !=3D 4 || ih->ihl < 5)
-> >> +                    goto unknown_proto;
-> >> +
-> >> +            thoff =3D skb_network_offset(skb) + ih->ihl * 4;
-> >> +            frag =3D ntohs(ih->frag_off) & IP_OFFSET;
+> > task still logs a path relative to that task's root; this patch does no=
+t
+> > change that.
 > >
-> > Are we going to add all these validations everywhere in the code?
+> >  kernel/audit.c | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
 > >
-> > So we will have to validate that the IPv4 header is well-formed over
-> > and over again?
+> > diff --git a/kernel/audit.c b/kernel/audit.c
+> > index 9412af9144bc..32085674d0be 100644
+> > --- a/kernel/audit.c
+> > +++ b/kernel/audit.c
+> > @@ -2218,7 +2218,11 @@ void audit_log_d_path(struct audit_buffer *ab, c=
+onst char *prefix,
+> >               audit_log_format(ab, "\"<no_memory>\"");
+> >               return;
+> >       }
+> > -     p =3D d_path(path, pathname, PATH_MAX+11);
+> > +     /* No fs after exit_fs(), so there is no root to be relative to *=
+/
+> > +     if (current->fs)
+> > +             p =3D d_path(path, pathname, PATH_MAX+11);
+> > +     else
+> > +             p =3D d_absolute_path(path, pathname, PATH_MAX+11);
+> >       if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+> >               /* FIXME: can we save some information here? */
+> >               audit_log_format(ab, "\"<too_long>\"");
 >
-> The version/ihl checks were added to handle malformed headers seen by
-> bridge hooks. Should we drop these checks, or move the validation into a
-> common helper as Florian suggested?
+> See the sashiko feedback on this patch for more information, but since
+> d_absolute_path() can now error for reasons other "too_long" we should
+> probably change the error string to "<error>" or similar.
 
-From an audit perspective it would be nice if we could simply call a
-network helper that would let us know if the packet is properly formed
-or garbage.  I would think the netdev folks would prefer that as well,
-but one never knows.  You haven't gotten any definitive feedback on
-this, so you might consider putting together a small RFC patch with
-some suitable helpers and sending it to netdev/netfilter-devel (please
-CC me too) to see if there is any interest.
+I just now realized that my reply only went to the audit list, and you
+may not have seen it as a result.  Are you able to send out an updated
+patch?
 
-> For normal packets, I think we should keep the fixes for non-first
-> fragments and transport offset calculation, since those are unrelated to
-> malformed headers.
+As a FYI, here is the lore link to this thread which includes my reply
+and sashiko's feedback.
 
-I imagine that you could make a helper to report if the skb is
-fragmented.  It could return a simple boolean flag and I think it
-should only be a single line ... ?
+https://lore.kernel.org/audit/20261020125024.8550-1-ngocthang2710.1999@gmai=
+l.com
 
 --=20
 paul-moore.com
