@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641720;
-	b=Rd7dirN8/dUecVfeRXDeNEUC4zpWc7BoAQ8fIc+FAnU7aHC8rinxDoqXf9DktYCzZ6kX
-	 tte8sfmJXs7ZSP7XhhsSuV8zN1LcxLXdxGDsDTu2Ci6VSwTu45+4HrgA1qoq2Cf1odcMM
-	 E2dRB/e55+hZ6Gqv1k2ltC1vTjeeUM8xsThlP75rRqcC56PqqPJ0JWrCbPKbr1sA+kdKO
-	 NUAAMGstkSLg5agNb6U53Q9WPJU1SVYfvyMuo9bUQ1VwIkAV1uV3xoodKPYqzYhDY6WgD
-	 F1tqesoTjG+3tz4BpzdrytN3Gc/cdBzuZCaT84ltYEwcTWuPgdBFDKuUt1SiOuqWjfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641720;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=D95pAjRRKm0GuKzl9WKrBrI4LDLO1EOz8hwjanF04ZM=;
-	b=X15PSam/Fkcq5nUYXxiWIa4XOgzksaKSQN7nKkL+yWg5rMTzyYjKjf8WCBaVHEUfuIOt
-	 /3Iq0fQvucjAZNDXK+CDoxcYAfQIasrOq+uEA0ngWfwyfijrv3enj/hxGsfRkXButfGkZ
-	 9DIPAeuO8S+r8uovtRN63EjvNkXnoP3mL7efitOo5MeLPf2jPt7rW7sxhRMUiWY1X8i9C
-	 eSf4RpYvjFREHSLNe0GT6SGL9v2yn3M1e+dKkNz0KhI4HKQM/0rVtQ+mTRwGLp3nCyZVO
-	 EAKY5vYB39KXwm6KJvuL8xK00sgxJb5MkIb9OdkenpUM71x05HcXZhHV/uXlGGiY2YQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtyv4WB2;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796644690;
+	b=2ZchiQ+iRsS7Q/kdgETCN5HX6IhuIH5pX9CYjsbN0hcSpJdGvg08lvGRytQwWj7n7lnv
+	 /Nmge9JDrIvMoDeV/0Ol+IVE487tC4NG7E8BB6gAhHBWZ0cMz7C/7FkVvz0T+U54bZQoK
+	 J8scMw+ndr+n0BvNY3YNnbjKgpJ1sbUavqH+uF24uh2KNqpuKLkPpfUrJPGpiMC9Y+fAN
+	 wlVZ6MGUAjZk0pdZzQ9K4E75XSqmCgL5MnLD+5USSoIa/KXlWQsnChfbEjmYtTql9FrqK
+	 QnMGOxtJViDf2J/Kwrd0DeuRwdTboN9TEaXh0/7GrBideU1XfR77VdPlKEHrdfI0Q9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644690;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HYP5xmJqRgEElzOfJJQN+0UQpuKStzmd/8gxmzVkx2o=;
+	b=jUDLiG2QZYB086LfOHOpLenGv8uL4qLcRKJbEDPy6D81sJI61rSpWqrI7VBpk1YH2W/o
+	 txwlsAZadKRSnUDlPiXk7iHWmFq7gyqy9Q1BrL+F6TbsZwmOCmw3PVwaNnR2IRvpQkA6Y
+	 NgDOFnD9oieuRBqXZ+GCZCIR7S7JrzdkMse9Ikxi4D44yf+JVQ2Nfj2oobtyThj91+IO+
+	 EajVjnJo+v95L6nUAWjJFDPtvj5lhKx2RdBSLlC+52hLH9RoS1AGsuUueUwb9KLksrwDE
+	 1bAvzySGMhjoz5ih/q+b9otb9JodaH82UH2ZdFziWjzTnk3SbB+JR8oJ4zy0lvPBHKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RuPsR5Bj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E055E606A31D
-	for <audit@vger.kernel.org>; Mon,  7 Dec 2026 11:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E982606F1D3;
+	Mon,  7 Dec 2026 11:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtyv4WB2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5A71F00A07
-	for <audit@vger.kernel.org>; Mon,  7 Dec 2026 11:08:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RuPsR5Bj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796644690;
+	b=YzC7Iip3DkzvUa2UixiGdkxQdy7upiMgxKu4R9R4MaHTrGV58J4UqsBVuCXKYIYp2hDy
+	 2Z5o8R4ejqz6Tc6QXAX070LolvRS7cjHg3DlNZyzVkEjw7eYCdpRMWmEabbXE1x7oZph4
+	 Sr0dZFjesiHK4gjXH8f2q8HSOeWFCysjQ0centte34Mc0mgLtF2S0Rd5qPu2/P4P1Bxo4
+	 mSNCzlocDzUzucSC8NasaSnLjLBwX+JJyHqzrdPTkuJ3G99FHid+WPtc9Dr6DQrY0Vo5E
+	 UGMJhiDI1b3NXVyodTanJgDACtYsJT9oEv9NyLpgbp0yone3QyFJSc87YNVRVvcJphw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796644690;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HYP5xmJqRgEElzOfJJQN+0UQpuKStzmd/8gxmzVkx2o=;
+	b=03zPagD9pGARYgn2R/Eb8acktd46Pbj0Z/aYyx5/wDDaMecsrbu86i/xVtzRr7gj0zqC
+	 F6JcurS47fHgW6VqxEzGnBXHgpot/YX35A5WviK9rREo1Eh7UTsBB9iglEVzgoCnYgur7
+	 8JYQVA0BPu5Jgu5uuoEp33/qL8QHH6nJu1jG84AwLidK7e2QxyLBG+w5BwafT6dviDP0Z
+	 F2ROfcvA79Pet95dvURsEAG6AdKcfZOE5RbuJLp5xh2kvehPdEziXi5FvVQNCADmsz1iP
+	 dqblijpemxRI1jaUPcZgxTWrPDtzP2WOWDLejaWxIsftp5MX8Rusl7F6Fx7ivSuyTpg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0CAEB1F00936;
+	Mon,  7 Dec 2026 11:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796641719;
-	bh=D95pAjRRKm0GuKzl9WKrBrI4LDLO1EOz8hwjanF04ZM=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=dtyv4WB2D2wJHAQ6GVC74hPybksHsQ9GlNvaa1bSJwYWZQfYlRtAA2C9zK3XPlqPR
-	 J68Ms348Av/7uHWUlgUbBw0/wzlvm3F7sFcmbzFFFBhW2tMRYz+VmaV02Mxdwdjutl
-	 wMsLAOfw8aeI2bly6rXDIOLC/FfsEPVUE09ybPTZ82/lymohypI3NF6sipLHhVaImr
-	 H7CpUNpvioGaDE9grAwTsqtykG5NlRmiZXh1qUUzIeMXhc8te9TVJrZWKJN2QNUhgA
-	 AVuz1qgYxEtsGPUcb01fcpprPKICh5prJIUeIGJ8duDweKjkOQgVP3JXgZcgujvkDY
-	 ZWK5GPPNK2J5g==
-Message-ID: <sashiko-outbox-253856@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] audit: fix exe mark UAF in watch and LSM rule updates
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: audit@vger.kernel.org
-In-Reply-To: <20261207105024.1381315-1-maguicai@kylinos.cn>
-References: <20261207105024.1381315-1-maguicai@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 11:08:39 +0000
+	s=k20260515; t=1796644690;
+	bh=HYP5xmJqRgEElzOfJJQN+0UQpuKStzmd/8gxmzVkx2o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RuPsR5Bjq3At54DRKuii2tpoM7l6CkqlI3yNPano9fHk7r7Z13vOzyuy+1/C6+GpD
+	 7TnOKl9Ir6eZd7nBUed9g+WFa+hZKUaD7jv+pN2jGIICYCfGKZfinKm/6THS4Pco0R
+	 vdNYscU3pXtSPETIcdI3l1HTFzlWKu70HYaRCu9oF0zO4ti74Xv6iTcPQWQaBrPqbL
+	 GvweUiK48J3zt6W97oXNTVNXSu4f+w8xeWKCL2+FVzLRPXrlWMEyyOYugx+Z1KwCYa
+	 uGPJYsYiOXL4EcHV2aMv2KbmXtJywVYeH0WQAnwp6BLXpnTsntzHmUlqCh1LxxxidT
+	 zjeAjOSd3AkZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 62BEC50C7F;
+	Mon,  7 Dec 2026 11:58:03 +0000 (UTC)
+From: Jvc0n via B4 Relay <devnull+jvc0n.proton.me@kernel.org>
+Date: Mon, 07 Dec 2026 12:58:03 +0100
+Subject: [PATCH] audit: only reuse a child record that shares the parent's
+ name
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -57,160 +82,186 @@ List-Subscribe: <mailto:audit+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-audit-child-pairing-v1-1-c7eb4c5c1cd7@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBG4avIrDtgoiS0VyldxGSqfympJFEE8
+ e6m7fJbvLdTlgTJdGt2SrIi4xMr1KUhP7k4CiNUk261Ubq17JaAwn7CO/DskBBHvqrQKW+skd5
+ SLeckT2y/6/3xd16Gl/jyXdFxnBQG6cN3AAAA
+X-Change-ID: 20261207-audit-child-pairing-91d31c676e47
+To: Paul Moore <paul@paul-moore.com>, Eric Paris <eparis@redhat.com>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, 
+ Ricardo Robaina <rrobaina@redhat.com>, audit@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Jvc0n <jvc0n@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644682; l=6725;
+ i=jvc0n@proton.me; s=20261207; h=from:subject:message-id;
+ bh=JNm78T+PKSx6MF9UKw4G8M5UVH1V7czmNUb2BPyjAys=;
+ b=b++YxoQYeW07e0kYj+kBIfZ4wImIg7vKeFafYs5ntUA15MruG9Zlrm0XOE509VqRR/mTafDda
+ dhL/OBQG6BGCEjnZk/pymoH1X5x++8erYZFTFaB+8B3NPN2cBC5RYxP
+X-Developer-Key: i=jvc0n@proton.me; a=ed25519;
+ pk=bjnIs3tkqVbQXzu6hIJzN3qWdO8tx3xnaD/i7xZJscs=
+X-Endpoint-Received: by B4 Relay for jvc0n@proton.me/20261207 with
+ auth_id=1778
+X-Original-From: Jvc0n <jvc0n@proton.me>
+Reply-To: jvc0n@proton.me
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] audit: synchronous synchronize_rcu() in audit_update_watch()
-  under VFS locks
-- [Medium] audit: per-parent synchronize_rcu() in
-  audit_remove_parent_watches()
-- [Medium] audit: holding audit_filter_mutex across synchronize_rcu()
-  stalls VFS updates
-- [Low] audit: duplicated exe-rule teardown loop and redundant
-  call_rcu()
---
+From: Jvc0n <jvc0n@proton.me>
 
-commit 67ca8490de48849151ec0f64d50d3f82417ef24a
-Author: Guicai Ma <maguicai@kylinos.cn>
+__audit_inode_child() looks for an existing PATH record of the child
+before it adds a new one. Since commit 57c59f5837bd ("audit: fix
+filename matching in __audit_inode() and __audit_inode_child()") the
+search no longer checks that a candidate belongs to the parent it has
+found: it skips found_parent->name_len bytes of the candidate's name and
+compares the rest with the dentry name, or compares the whole name when
+that is a bare file name. A record added for a file of the same name in
+another directory can then match.
 
-audit: fix exe mark UAF in watch and LSM rule updates
+For rename("/tmp/a/f", "/tmp/b/f") over an existing /tmp/b/f, the source
+is recorded first as DELETE "/tmp/a/f". The call for the target finds
+the parent "/tmp/b/" and then the source's record, because both parents
+have the same length. The target's inode goes into the source's record
+and the target gets no record of its own: a "-F dir=" rule logs the
+target's inode under the source's name, and a watch on /tmp/a/f does not
+fire. The lengths do not matter for relative names: "mv f ../b/" run
+inside /tmp/a calls renameat2(AT_FDCWD, "f", <fd of /tmp/b>, "f"), and
+rename("f", "../b/f") matches through the bare name. RENAME_EXCHANGE and
+a rename in the other direction get the same wrong inodes.
 
-This commit defers dropping rule.exe fsnotify marks and freeing old audit
-rules in audit_update_watch(), audit_remove_parent_watches(), and
-audit_update_lsm_rules() until after a synchronize_rcu() grace period.
+Since commit c8a3dfe73159 ("audit: merge loops in __audit_inode_child()")
+a candidate seen before the parent record is compared with its own
+parent length instead, so the target of a symlink can match:
+symlink("elsewhere/f", "/tmp/b/f") records the new symlink as CREATE
+"elsewhere/f".
 
-> diff --git a/kernel/audit_watch.c b/kernel/audit_watch.c
-> index 28fab822ca0c6..028c8628f905f 100644
-> --- a/kernel/audit_watch.c
-> +++ b/kernel/audit_watch.c
-> @@ -241,6 +241,24 @@ static void audit_watch_log_rule_change(struct audit=
-_krule *r, struct audit_watc
->  	audit_log_end(ab);
->  }
-> =20
-> +/* Drop the exe marks and free the rules after an RCU grace period. */
-> +static void audit_free_exe_rules(struct list_head *exe_rules)
-> +{
-> +	struct audit_krule *r, *nextr;
-> +	struct audit_entry *e;
-> +
-> +	if (list_empty(exe_rules))
-> +		return;
-> +
-> +	synchronize_rcu();
-> +	list_for_each_entry_safe(r, nextr, exe_rules, rlist) {
-> +		e =3D container_of(r, struct audit_entry, rule);
-> +		list_del_init(&r->rlist);
-> +		audit_remove_mark(e->rule.exe);
-> +		call_rcu(&e->rcu, audit_free_rule_rcu);
-> +	}
-> +}
+Bring back the check that commit 4fa6b5ecbf09 ("audit: overhaul
+__audit_inode_child to accomodate retrying") had: once the parent record
+is found, only a record that shares its name, as the records added here
+do, can be the child. Comparing the strings is not enough: two names
+that read the same can be relative to different directories. A
+candidate seen before the parent record is dropped unless it shares the
+parent's name. Nothing changes when no parent record is found.
 
-[ ... ]
+Fixes: 57c59f5837bd ("audit: fix filename matching in __audit_inode() and __audit_inode_child()")
+Fixes: c8a3dfe73159 ("audit: merge loops in __audit_inode_child()")
+Signed-off-by: Jvc0n <jvc0n@proton.me>
+---
+Reproducer:
 
-> @@ -316,6 +335,7 @@ static void audit_update_watch(struct audit_parent *p=
-arent,
-> =20
->  add_watch_to_parent:
->  	list_add(&nwatch->wlist, &parent->watches);
-> +	audit_free_exe_rules(&exe_rules);
->  	mutex_unlock(&audit_filter_mutex);
->  	return;
->  }
+	mkdir -p /tmp/t/a /tmp/t/b
+	touch /tmp/t/a/f /tmp/t/b/f
+	auditctl -w /tmp/t/a/f -p wa -k t
+	mv /tmp/t/a/f /tmp/t/b/f
+	ausearch -i -k t | grep type=PATH
 
-[Severity: Medium]
-Can calling synchronize_rcu() in audit_update_watch() stall VFS directory
-operations?
+Without the patch this prints nothing. With it the rename is logged with
+DELETE records for /tmp/t/a/f and /tmp/t/b/f, each with its own inode,
+and a CREATE record for /tmp/t/b/f.
 
-audit_watch_handle_event() invokes audit_update_watch() synchronously from
-fsnotify() under fsnotify_mark_srcu while VFS paths such as vfs_rename()
-hold parent dir->i_rwsem and sb->s_vfs_rename_mutex.
+Tested in a QEMU guest with auditd, on 7.4-rc5 (d14d00a5fea1) with and
+without this patch, and with the patch on audit/dev (b578f5f0ec).
 
-Every create, unlink, or rename on a watched file with rule.exe set will
-now block for a full RCU grace period while holding those locks, stalling
-unrelated operations in the same directory and cross-directory renames on
-the superblock.
+Renames over an existing file of the same name in a sibling directory:
+absolute paths with parents of the same length, RENAME_EXCHANGE, the
+other direction, "mv f ../b/" and rename("f", "../b/f") run inside the
+source directory, renameat2() of "./f" relative to two directory file
+descriptors, and RENAME_EXCHANGE that way. Without the patch every one
+of them, when allowed, leaves a record with the wrong inode, and a watch
+on the source sees nothing for the four that move the source away
+("mv f ../b/" included). With it every child record carries the inode
+of the file its name refers to and the watch fires. symlink() with a
+target that ends in the new name ("elsewhere/f", and the new path with a
+trailing slash) is now recorded under the new name.
 
-Deferring audit_remove_mark() and rule freeing to a work item scheduled
-from a call_rcu() callback would avoid blocking VFS syscalls.
+A matrix of 264 cases in one directory (unlink, rmdir, rename,
+RENAME_EXCHANGE, rename between two links of one inode, open(O_CREAT),
+mkdir, mknod, link, symlink; allowed, or refused by DAC, Landlock,
+AppArmor or a read-only mount; "-w", "-F path=", "-F dir=" and syscall
+rules) gives the same records with and without the patch, inode numbers
+included. audit-testsuite file_create, file_delete and file_rename give
+the same results. A new test, tests/file_rename_xdir, fails without the
+patch and passes with it; I will send it to audit-testsuite.
 
-> @@ -326,22 +346,25 @@ static void audit_remove_parent_watches(struct audi=
-t_parent *parent)
+Kernels before c8a3dfe73159 have the two-loop version of this function.
+There the fix should be the check 57c59f5837bd removed:
 
-[ ... ]
+	if (found_parent && (n->name != found_parent->name))
+		continue;
 
->  		audit_remove_watch(w);
->  	}
-> +	audit_free_exe_rules(&exe_rules);
->  	mutex_unlock(&audit_filter_mutex);
-> =20
->  	fsnotify_destroy_mark(&parent->mark, audit_watch_group);
+I have not tested that on a stable tree.
 
-[Severity: Medium]
-Does calling audit_free_exe_rules() here serialize teardown on unmount?
+Records with a name of their own (AUDIT_TYPE_UNKNOWN) no longer match as
+the child once a parent record is found. In everything I ran the only
+such record was the target of symlink(), which is not a path of the
+operation. If there is a case where one should still match, please tell
+me.
 
-During unmount, fsnotify_unmount_inodes() walks each watched inode one by
-one and calls audit_remove_parent_watches() via audit_watch_handle_event().
-Unmounting a filesystem with N watched parent directories carrying rule.exe
-rules now runs N sequential synchronize_rcu() waits.
+Once the parent is known, a pointer compare runs before the string
+compare; nothing changes when no parent record is found.
 
-> diff --git a/kernel/auditfilter.c b/kernel/auditfilter.c
-> index cf91ba6f3617b..0eaeae9fff7ab 100644
-> --- a/kernel/auditfilter.c
-> +++ b/kernel/auditfilter.c
+Assisted-by: Claude Code
+---
+ kernel/auditsc.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-[ ... ]
+diff --git a/kernel/auditsc.c b/kernel/auditsc.c
+index 31c45f681b..2377922020 100644
+--- a/kernel/auditsc.c
++++ b/kernel/auditsc.c
+@@ -2422,27 +2422,37 @@ void __audit_inode_child(struct inode *parent,
+ 		     !audit_compare_dname_path(dname, n->name->name, n->name_len))) {
+ 			n->type = AUDIT_TYPE_PARENT;
+ 			found_parent = n;
+-			if (found_child)
++			/* a child seen before the parent has to share its name */
++			if (found_child && found_child->name == n->name)
+ 				break;
++			found_child = NULL;
+ 			continue;
+ 		}
+ 
+-		/* is there a matching child entry? */
++		/*
++		 * is there a matching child entry?  Once the parent is known,
++		 * only a record that shares its name can be the child: another
++		 * name may be relative to another directory, even if it reads
++		 * the same.
++		 */
+ 		if (!found_child &&
+ 		    (n->type == type || n->type == AUDIT_TYPE_UNKNOWN) &&
+-		    (!strcmp(dname->name, n->name->name) ||
++		    (found_parent ?
++		     n->name == found_parent->name &&
+ 		     !audit_compare_dname_path(dname, n->name->name,
+-						found_parent ?
+-						found_parent->name_len :
+-						AUDIT_NAME_FULL))) {
+-			if (n->type == AUDIT_TYPE_UNKNOWN)
+-				n->type = type;
++					       found_parent->name_len) :
++		     (!strcmp(dname->name, n->name->name) ||
++		      !audit_compare_dname_path(dname, n->name->name,
++						AUDIT_NAME_FULL)))) {
+ 			found_child = n;
+ 			if (found_parent)
+ 				break;
+ 		}
+ 	}
+ 
++	if (found_child && found_child->type == AUDIT_TYPE_UNKNOWN)
++		found_child->type = type;
++
+ 	if (!found_parent) {
+ 		/* create a new, "anonymous" parent record */
+ 		n = audit_alloc_name(context, AUDIT_TYPE_PARENT);
 
-> @@ -1451,11 +1453,23 @@ int audit_update_lsm_rules(void)
-> =20
->  	for (i =3D 0; i < AUDIT_NR_FILTERS; i++) {
->  		list_for_each_entry_safe(r, n, &audit_rules_list[i], list) {
-> -			int res =3D update_lsm_rule(r);
-> +			int res =3D update_lsm_rule(r, &exe_rules);
->  			if (!err)
->  				err =3D res;
->  		}
->  	}
-> +
-> +	if (!list_empty(&exe_rules)) {
-> +		synchronize_rcu();
-> +		list_for_each_entry_safe(r, n, &exe_rules, list) {
-> +			struct audit_entry *entry;
-> +
-> +			entry =3D container_of(r, struct audit_entry, rule);
-> +			list_del_init(&r->list);
-> +			audit_remove_mark(entry->rule.exe);
-> +			call_rcu(&entry->rcu, audit_free_rule_rcu);
-> +		}
-> +	}
+---
+base-commit: b578f5f0ec78ad6cd189ecec4a8ad7fbe1a087ab
+change-id: 20261207-audit-child-pairing-91d31c676e47
 
-[Severity: Low]
-Can this loop share a single helper with audit_free_exe_rules() and drop
-the redundant call_rcu()?
+Best regards,
+--  
+Jvc0n <jvc0n@proton.me>
 
-Both audit_update_watch() and audit_remove_parent_watches() already detach
-r->list on every path, so a shared helper in kernel/auditfilter.c chaining
-on r->list can serve all three callers instead of duplicating the loop.
 
-Since synchronize_rcu() has already completed after unlinking the entries
-and audit_free_rule_rcu() only calls audit_free_rule(), the helper can call
-audit_free_rule() directly rather than scheduling a second grace period.
-
->  	mutex_unlock(&audit_filter_mutex);
-
-[Severity: Medium]
-Does audit_filter_mutex need to stay held across synchronize_rcu() here and
-in audit_update_watch() / audit_remove_parent_watches()?
-
-By this point every entry on the stack-local exe_rules list is already
-unlinked, and neither synchronize_rcu(), audit_remove_mark(), nor
-call_rcu() requires audit_filter_mutex.
-
-Because audit_update_watch() acquires global audit_filter_mutex before
-checking whether the dentry name matches a watch, holding this lock across
-synchronize_rcu() stalls unrelated creates, unlinks, and renames in every
-watched directory across the system for a full grace period.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207105024.1381=
-315-1-maguicai@kylinos.cn?part=3D1
