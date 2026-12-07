@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666259;
-	b=EloeofUymAbjZWGdqK2E67qbFg48H1edcmNsvkqpaDHKDZiFOI7OGdvHY9+RbE06vNjS
-	 47Zem3Z4MoGS4ck0PxCgG/bhp23FlY+soU3hhfKLXqzg65C8ozSu2oHhHZEcUFsJHCw7h
-	 /hZ0b8R/ZUVHl7MvXBlDfxpdzcI8b2fBLxOITglXdnQ/2RI93/iyxXqwmMDw4iNhfgy8e
-	 2yuy7vdptXEwBf8MGL9wwmGX/hpBb5FcCYvkEyU3SL8LWv52kmuNWsDhB3SPS0rE/hS5F
-	 G1VMKhLtcgO6P6ieG4vfjWsFy9d9PL2qg+WJmSBw/iwuLsQ9649D6UNOfjeCe3I4a8g==
+	t=1796666750;
+	b=Fx016mBoPrqmnCusiUL0RNa89Td6v5D8SBZwa3wySSoKsOt6OyEdLpw6/bLCQsnKzYDO
+	 7RK9bIThvCn8oee0liU7MH18cnY+f4gsLcfMcF8ylDsb4iGqOd+krfYh1RPssDtCj8GYw
+	 e9/l3wYrbUYfttsAEQpAag7I7KvS4nZztbfgVq6CUsHOJ2AEzCTxbLuiSdafP53BaF9T/
+	 7wvfhV99p0EbAAwLbU/28x3RSXmMzzGHiXRpI5qXTe3/Lpt/1jy5vTprJJvGoiXtesMCN
+	 Rd6BzNtMnBF6j8aTHE80ZnfbyfDGep3Jx9ywINBgYVAabfXCClEj7ivMWIE6aQBL1cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666750;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
-	b=W0DOsl/crhbUoR3WAHicxoSySDXIW+Q99WyM8TmupkEZv/rj7/F7Xaq/sTw9vsRpvBAR
-	 yyqax7swaoVDrpr4jIrOmVqQp9Sx51n4ZHTgNqfaN6e03o0qqiU/BnUvI56ip9soeL1fQ
-	 2h/6X1lB6TOvGcNvO1WowydUR+WmH6IF7UQPm+925lAjYVIBMtjgwtTLCVGfS8Gk6wa+H
-	 LOM98MfZ3AtqXHo053BMtNdsTzSIQiXBbBuIrSosDQBLdb4nysvKv25ATrhUIln046Rd4
-	 1vWVnMUNxcV5Hr7uGAb65Fq/HCe+Oa0nCHwit2oxKrOY6RBK3qQE/tDi4wYPDwCmE7A==
+	bh=tWvMO56nNokxDOUYa7uav/AnFhp7RXCEYqQwE0B5NNc=;
+	b=g44+8n8dVpbQtbjZ3Vc8vvAFBoz57WiQQT7vknyL4hWNr07MBiG+MwG2Gm248AW0pEAw
+	 AkmQgG04L+Ic+pAM72LcPLeQV90BXPc69oZIdMprNUEbua3hWBnQBceyrnPAQOqOjzvUi
+	 Mm5PTAosZYZ88MN4onu5Lkvzi0rNc46jwktpR2dH5iZduVJsN77LL2Pbdiuek7ARTrYll
+	 x2qfb1jfBdr9ieNsiDUx9Q5v1nRm0KT6v6lWVuqMuh66JCdeyXhjES0hNlyx9rLdMwD5e
+	 ojIkT8i5A+GemaRCTaHF2wpWD+YEIAryT6kWYYO6uPojxMatYWw714HB8Fis6tWoxvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ZWUWbw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0663E606A31D;
-	Mon,  7 Dec 2026 17:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7038C606A31D;
+	Mon,  7 Dec 2026 18:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMIkZzd9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DD51F00936;
-	Mon,  7 Dec 2026 17:57:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ZWUWbw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD761F00A1C;
+	Mon,  7 Dec 2026 18:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666258;
-	bh=9HZqpO3xvpXfLQn0/0asx66r/YkXp/ibdZnG6Q/WahE=;
+	s=k20260515; t=1796666750;
+	bh=tWvMO56nNokxDOUYa7uav/AnFhp7RXCEYqQwE0B5NNc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QMIkZzd9Q+/1e6JGs3OlqQvTbMRQ3pamaKOz9YRtVvHuBG220ysku1T6kzi7/ZnKT
-	 b0qW0y9BBn52QE8uTxFf8TDD/dg1qiBvrTEnzF8MQAQZ7i+ws7C5fk2RYxwVpHKlfy
-	 LvFZl1lvTGi9sEcY86KFbpaWO7/yu2P39/C1dD9glJakrWejXzpZjJbYhF8iKGUXiA
-	 cndblx4kLbca3ITyQrBuNrRrNgo/sgJAKfZexRqYuJGg5ATIWBJa7+cetJ0/HzHQNy
-	 kWMvfZYlvJLgqKq5dE8ThiemBW1kFRdeFKq0j6H/3pwWcEcyzSOrjp64nQlP9N2sRq
-	 7VyCyipbXFokw==
-Message-ID: <5f23bcc7-673f-4bef-a493-0403c98e7bf4@kernel.org>
-Date: Mon, 7 Dec 2026 18:57:30 +0100
+	b=Y7ZWUWbwEEfUFgPQCzCYtlB8/fYXKgsMPHWEs3Q/F64wjaKzq9DMN3fcbcwGGLvg2
+	 xJQ6kru3Tyx/D/Sk2PgkmZi4lJkuCnoNKZdR9Tq0ONrnr2AvKPwc9mDeaGv+xMUa1q
+	 k5nKnfw8YHunnxpJkU272w9nke/og3UpoHPaIhZb+MEAUd4s4qReunOdisSGTiXwNi
+	 5CroFoCrV5f9+jXJlqrn0Jgclh03UQgC5yCtyITopzZ+XQnfD3MgaEhQTKa9vnH7dv
+	 /eO6G+FHDoN8A5jdjuGAE1CmbI5nSdvK0n0xpOsTfykxhxDNtEdzkSElux0AWbBl94
+	 1Xp/mXmisocpA==
+Message-ID: <9dfb81c6-530e-43b2-b42f-08106cb8c293@kernel.org>
+Date: Mon, 7 Dec 2026 19:05:43 +0100
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/util: don't let get_cmdline() stall on
- file-backed arguments
+Subject: Re: [PATCH v2 3/3] mm/util: make get_cmdline() and /proc/pid/cmdline
+ share one reader
 To: Chris Down <chris@chrisdown.name>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
@@ -64,7 +64,7 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
  Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>,
  audit@vger.kernel.org, sashiko-bot@kernel.org, kernel-team@meta.com
 References: <cover.1796349991.git.chris@chrisdown.name>
- <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
+ <4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -111,56 +111,47 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <13002a6c2eb14ec996c921acb97dcb8ef28d7cdc.1796349991.git.chris@chrisdown.name>
+In-Reply-To: <4e25716adf168f4c59dc0ef1d2caa889f1b4e1a2.1796349991.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/4/26 03:18, Chris Down wrote:
-> get_cmdline() reads a task's arguments with access_process_vm(), and
-> in the setproctitle() case reads on into its environment. Since
-> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
-> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
-> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
-> was left alone and still faults in whatever is mapped there.
+> get_cmdline() and /proc/pid/cmdline each have their own code to read a
+> task's command line. In terms of archaeology, commit 21a6457a79a0
+> ("proc: Update get proc_pid_cmdline() to use mm.h helpers") made /proc
+> call get_cmdline(), but get_cmdline() can only fill one buffer from the
+> start of the arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE
+> limit of /proc/$PID/cmdline") gave /proc a reader of its own.
 > 
-> The task decides what is mapped at arg_start. It can mmap() a file
-> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
-> needs no capability. If that file is on a FUSE filesystem whose server
-> the user runs, the read blocks for as long as the server holds back
-> the reply.
+> Unfortunately this has caused some divergences over the years. For
+> example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON
+> in 2018, but get_cmdline() didn't catch up to that until now. The two
+> have also come to disagree about tasks that overwrite their arguments,
+> as setproctitle() does.
 > 
-> That matters when the reader is somebody else. Yama reads the target's
-> command line when it reports a denied ptrace attach, and the msm and
-> etnaviv drivers read the command line of the task whose job hung the
-> GPU from their hang recovery path, msm with gpu->lock held. So the
-> task that hung the GPU can also hold up the recovery.
+> Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
+> iov_iter instead of a user buffer.
 > 
-> For example, take a FUSE server that waits three seconds before it
-> answers a read, and an unprivileged task that maps a file from it and
-> points arg_start there. When another of the user's tasks tries to
-> attach to it and Yama denies the attach, ptrace() takes the full three
-> seconds to fail:
+> Here is a (I hope complete?) list of get_cmdline() changes made to match
+> it up with /proc:
 > 
->     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
->     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
-> 
-> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
-> memory as /proc/pid/cmdline. A task whose arguments are not in
-> anonymous memory gets an empty command line (audit logs
-> proctitle=(null)), as /proc already shows it. The task decides what
-> its arguments say anyway, so this doesn't let it hide anything from
-> audit. With this applied, the attach above fails straight away.
-> 
-> Since commit 775abaa42585 ("mm: do not call vm_ops->access with
-> FOLL_ANON"), this also keeps get_cmdline() away from device mappings
-> with a vm_ops->access handler.
-> 
-> Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
+> - Before it would treat a task as having used setproctitle() when the
+>   last byte it read wasn't NUL, and only if the arguments were shorter
+>   than the buffer. Now it looks at the last byte of the arguments, as
+>   /proc does, so audit, which asks for 128 bytes, cuts a title in longer
+>   arguments at NUL instead of logging the old bytes behind it. A
+>   read that stops early at a file mapping is also no longer taken for a
+>   title.
+> - Before it would append the environment to a title wherever the
+>   environment was. Now it only reads on if the environment starts where
+>   the arguments end.
+> - Before it would leave the NUL out of the length it returned for a
+>   title. Now it counts the NUL, as it always has for ordinary arguments.
+>   Both of its callers trim trailing NULs.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+There are a bunch of other changes here, and before applying I'd want more review.
+
+I'll apply 1+2 for now.
 
 -- 
 Cheers,
