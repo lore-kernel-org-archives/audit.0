@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452682;
-	b=kf4EwZwOEmG1wylU1vggbOQhDTU6D6o+E7apioIdKRHWWHUqEdDkJs6YeyuSyoZ692Mm
-	 MpCMXQx/bNHsv4sMOAHBehhcH+Bh30hb+giEAuKNKXnpsqk8r16UvAdCRA2pe/8lpfXsq
-	 hlzk8itD+aS+YbirAhjkSI8AZKbR1HM/nNwkaGsM4GOVAsWTFf/2TeQ3FyLDCHAvBgpxb
-	 6hDGbHEGBDmhy4+a7DwApdPlMY1aul7zlpjLUgv4ZFuhzL8b3VYfT1ce2rYSRIHeQ7FhD
-	 0B9dIUfbrwmeCiZeBZ4EaqBojf/o1Wu8FTD2UmJlJPWWMtWrq2fft2xiemFx8TR4BQA==
+	t=1797459370;
+	b=PMZG/yKhmDe2TR4waB8UHX5MXgWtoDcOTkIkGqEn76HCy4uePvOn0RhVatKJqj9iw2nK
+	 FVkzYXbJLCxNBqk2LA3k/M3edLJoSkEfQZHCvnK1GWqNkg5+lkaIpZsEZ9Wih6j0p+WUh
+	 +gnXAx7PRZVyTQh2Vz/akS+nPlOXmDH626LlEq8iaeexTv5FsSskYw5SOKPF6mzJ5sx0f
+	 xhOr2UqjjZ2jJOYFjK5gHK4rnfAWmkOFzMxVivKJnXlsenZsly1M5cpaAoavcjcJobtBe
+	 rmf0JEeIaas1eJMeSPYTNQ/ehWIXRr29dn5RP922SkTx9CR7U5I2e4J6kvJTZ7YJ1+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452682;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QalRIaCqTPi1J6sO0MOP2ir7VtcpfsR+U9KMrKKacuM=;
-	b=SUf2w2Gjxln6mxiHYARTGOstygMcv+Y6DsEsXaIC3F0USMDcn9dStCOgFdmXjzvhZbTA
-	 RJ8Q58FMaE1K5us5O3NhWh2lboWvW259UQmV/zsG1jk90S9jVKLBuzL+hADIPlrYbSaXW
-	 gqTUlARw+d2pOc72lC9xEpPnPOlbtAV9vKjeNWlE8pPAGC1VAAGWqvJ6u8eCtmGrH07z7
-	 CnlyXjXUni3f3p/4qyeBXBF1i68Bm+ubIzJJ1p9VX0RLtnpWAyEc1vBwY8uFK1QzeAfnm
-	 r301fKXmradK9nDJiAGgs3Scv+AObkjQPnaz756FCkOQ+CdarGhO6psG+gp6nyjO3BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459370;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ktc8Wtfnz1Bct298IrIA/ezwjQMbXCKZGluRN45W5ho=;
+	b=EtER6hUYNJTCZvlcPF1mbNfh9aAAdrER4YV8C3pOyioJVhfKgHyCfKcdZKWo5lA/uqpI
+	 9/tilusogg2peRMTPYbcD9hFpakfOJpLlsX0UMN2CS8fNVtXvBL5xAfWNtAiyThTAVrEV
+	 Zau4J+Ff/goYr17df5/YBwwLPye1oM/Qk9HOTv1zDN7iClsViHExM8LdEoYVQZn3oZekM
+	 3kQEEgokjkQ0on0DUNzdcmbi3lI0z1Wa+TcgIX1SInQfWJ4mOGTYc9HL7B3Bel8eQGivl
+	 PJ6bpsWRNs+h+S5eurl+qDHYNfp50mN02XpPdnXIQEe4sVut/IBF18SFd4z+dVo8fOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htp0J3vW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pXhwy5ZC;
+	arc=none smtp.remote-ip=91.218.175.96
+Received: from mta0.migadu.com (out-96.mta0.migadu.com [91.218.175.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E1C606A68A
-	for <audit@vger.kernel.org>; Wed, 16 Dec 2026 20:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630EA606A320
+	for <audit@vger.kernel.org>; Wed, 16 Dec 2026 22:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 630EA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htp0J3vW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C98421F01562
-	for <audit@vger.kernel.org>; Wed, 16 Dec 2026 20:24:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452681;
-	bh=QalRIaCqTPi1J6sO0MOP2ir7VtcpfsR+U9KMrKKacuM=;
-	h=From:Subject:Reply-To:Cc:In-Reply-To:References:Date;
-	b=htp0J3vWUn1YbacKGoyv1LSEc+Qc/sqomHkDdib31vCiaJDatBI4xwABrrNLJ3L61
-	 Vy6bvbhNjKvFYpC7N85o2LK7wfJGrEzpktNuyV2dWn/HEsG/IygEg5BBImKNHHAqW7
-	 VHmed+UGvC806OjOVDqQIdeQpDZvAF6v0uQmm5H2MXBkqk5eC3+MEXQ7Auyn3EjVGN
-	 wz6WKFfgzUe/V/bAEd8GfZRJQzPPwOakArBBRN+mchQqUT0EgJozPTY2jhp6fqZlq6
-	 FWCEp3JOMuoQcg57vZd6sTDg+2OmrHSYnhry5gjDAmoi7fxS7jrjVBQ8Xn3mB6DTg8
-	 d9t72wK9cVicw==
-Message-ID: <sashiko-outbox-273817@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pXhwy5ZC
+X-Envelope-To: audit@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BQb/ftmNcm7a04Az3Z+Jgr81lwLwo1SMVLpgXKYCLCk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797459366; v=1; x=1798064166;
+ b=pXhwy5ZCjM4EmG0YNBNeebTAsp9UdFZZ1fkwIUolayr22ruA8TWJuN4ofON8UH+dMUKnOrv0
+ wAoBzwchVLTr/I8JX2pnnuBVDw5yZ0obEkmJiLCrSgQLC7aC5G5tccCKAZlypSPpVCM7mfD/Jsm
+ HCPyr/WN13Lub/knTeuXifMw=
+X-Envelope-To: audit@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5da09c49897d44f9;
+	Wed, 16 Dec 2026 22:16:05 +0000
+X-Mizu-Trace-ID: 5da09c49897d44f9
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 22:16:00 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: josef@bacik.io
+CC: alex@amutable.com, audit@vger.kernel.org, eparis@redhat.com,
+ linux-kernel@vger.kernel.org, paul@paul-moore.com
 Subject: Re: [PATCH] audit: translate the ids in IPC_SET_PERM records
-Reply-To: sashiko-reviews@lists.linux.dev
-Cc: audit@vger.kernel.org
 In-Reply-To: <20261215-b4-audit-ipc-set-v1-1-c52abc595e3f@bacik.io>
-References: <20261215-b4-audit-ipc-set-v1-1-c52abc595e3f@bacik.io>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <4C5A2597-30AD-46A0-8B58-3109D30E9394@linux.dev>
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -58,100 +63,75 @@ List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 20:24:41 +0000
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] audit: TOCTOU race in __audit_ipc_set_perm() vs
-  ipc_update_perm()
-- [Low] audit: Fixes trailer cites IPC conversion instead of audit
-  userns commit
---
-
-commit 622b8a5ca5e57a613269497baf936063abee535f
-Author: Josef Bacik <josef@bacik.io>
-
-> audit: translate the ids in IPC_SET_PERM records
+On 16 December 2026 20:17:16 GMT, Josef Bacik <josef@bacik.io> wrote:
+>The ids in audit records are those of the initial user namespace.  But
+>IPC_SET_PERM has the new owner of an IPC object just as the task passed it
+>to msgctl(), semctl() or shmctl().  If the task is in a user namespace,
+>that's the wrong user.  For example, it logs ouid=5 if the owner is 100005
+>on the host.
 >
-> The ids in audit records are those of the initial user namespace.  But
-> IPC_SET_PERM has the new owner of an IPC object just as the task passed it
-> to msgctl(), semctl() or shmctl().  If the task is in a user namespace,
-> that's the wrong user.  For example, it logs ouid=3D5 if the owner is 100=
-005
-> on the host.
+>Translate these ids like the others.  An id that isn't mapped is logged as
+>4294967295 now, but then the call fails anyway.
 >
-> Translate these ids like the others.  An id that isn't mapped is logged as
-> 4294967295 now, but then the call fails anyway.
+>Fixes: 1efdb69b0bb4 ("userns: Convert ipc to use kuid and kgid where appropriate")
+
+please read sashiko
+
+>Signed-off-by: Josef Bacik <josef@bacik.io>
+>---
+> kernel/audit.h   | 4 ++--
+> kernel/auditsc.c | 8 ++++----
+> 2 files changed, 6 insertions(+), 6 deletions(-)
 >
-> Fixes: 1efdb69b0bb4 ("userns: Convert ipc to use kuid and kgid where appr=
-opriate")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+>diff --git a/kernel/audit.h b/kernel/audit.h
+>index 7640d2c0fba45..01a41e0c35903 100644
+>--- a/kernel/audit.h
+>+++ b/kernel/audit.h
+>@@ -171,8 +171,8 @@ struct audit_context {
+> 			umode_t			mode;
+> 			struct lsm_prop		oprop;
+> 			int			has_perm;
+>-			uid_t			perm_uid;
+>-			gid_t			perm_gid;
+>+			kuid_t			perm_uid;
+>+			kgid_t			perm_gid;
+> 			umode_t			perm_mode;
+> 			unsigned long		qbytes;
+> 		} ipc;
+>diff --git a/kernel/auditsc.c b/kernel/auditsc.c
+>index 552ba9f4fb0a5..ceb886742fbd6 100644
+>--- a/kernel/auditsc.c
+>+++ b/kernel/auditsc.c
+>@@ -1398,8 +1398,8 @@ static void show_special(struct audit_context *context, int *call_panic)
+> 			audit_log_format(ab,
+> 				"qbytes=%lx ouid=%u ogid=%u mode=%#ho",
+> 				context->ipc.qbytes,
+>-				context->ipc.perm_uid,
+>-				context->ipc.perm_gid,
+>+				from_kuid(&init_user_ns, context->ipc.perm_uid),
+>+				from_kgid(&init_user_ns, context->ipc.perm_gid),
+> 				context->ipc.perm_mode);
+> 		}
+> 		break;
+>@@ -2592,8 +2592,8 @@ void __audit_ipc_set_perm(unsigned long qbytes, uid_t uid, gid_t gid, umode_t mo
+> 	struct audit_context *context = audit_context();
+> 
+> 	context->ipc.qbytes = qbytes;
+>-	context->ipc.perm_uid = uid;
+>-	context->ipc.perm_gid = gid;
+>+	context->ipc.perm_uid = make_kuid(current_user_ns(), uid);
+>+	context->ipc.perm_gid = make_kgid(current_user_ns(), gid);
+> 	context->ipc.perm_mode = mode;
+> 	context->ipc.has_perm = 1;
+> }
+>---
+>base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+>change-id: 20261215-b4-audit-ipc-set-7bbeedd84748
+>
+>
 
-[Severity: Low]
-Should the Fixes: tag point to cca080d9b622 ("userns: Convert audit to
-work with user namespaces enabled") instead?
-
-Commit 1efdb69b0bb4 ("userns: Convert ipc to use kuid and kgid where
-appropriate") only converted ipc/ while CONFIG_USER_NS and
-CONFIG_AUDITSYSCALL were still mutually exclusive.
-
-The audit conversion commit enabled them together and converted
-context->ipc.uid and context->ipc.gid in show_special() while
-overlooking perm_uid and perm_gid.
-
-[ ... ]
-
-> diff --git a/kernel/auditsc.c b/kernel/auditsc.c
-> index 552ba9f4fb0a5..ceb886742fbd6 100644
-> --- a/kernel/auditsc.c
-> +++ b/kernel/auditsc.c
-
-[ ... ]
-
-> @@ -2592,8 +2592,8 @@ void __audit_ipc_set_perm(unsigned long qbytes, uid=
-_t uid, gid_t gid, umode_t mo
->  	struct audit_context *context =3D audit_context();
-> =20
->  	context->ipc.qbytes =3D qbytes;
-> -	context->ipc.perm_uid =3D uid;
-> -	context->ipc.perm_gid =3D gid;
-> +	context->ipc.perm_uid =3D make_kuid(current_user_ns(), uid);
-> +	context->ipc.perm_gid =3D make_kgid(current_user_ns(), gid);
->  	context->ipc.perm_mode =3D mode;
->  	context->ipc.has_perm =3D 1;
->  }
-
-[Severity: Medium]
-Can this race with a concurrent uid_map or gid_map write and log
-4294967295 for a successful IPC_SET?
-
-During IPC_SET, ipcctl_obtain_check() calls __audit_ipc_set_perm()
-before the caller later invokes ipc_update_perm().  Both functions call
-make_kuid() and make_kgid() independently, while map_write() publishes
-the mapping without synchronizing against IPC locks:
-
-CPU0                                CPU1
-msgctl_down()
-  ipcctl_obtain_check()
-    __audit_ipc_set_perm()
-      make_kuid() -> INVALID_UID
-                                    map_write()
-                                      map->nr_extents =3D ...
-  ipc_update_perm()
-    make_kuid() -> valid kuid
-    out->uid =3D uid
-show_special()
-  ouid=3D4294967295  <-- stale INVALID_UID
-
-A task in a new user namespace can race its one-time uid_map/gid_map
-write against IPC_SET to change an IPC object's owner or group to valid
-host IDs while AUDIT_IPC_SET_PERM logs 4294967295, spoofing the audit
-record even though the syscall succeeds.
-
-Translating perm->uid and perm->gid once and passing the resulting
-kuid_t and kgid_t to both audit_ipc_set_perm() and ipc_update_perm()
-would avoid this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-audit-i=
-pc-set-v1-1-c52abc595e3f@bacik.io?part=3D1
+--- Thanks!
