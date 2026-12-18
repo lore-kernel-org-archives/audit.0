@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571851;
-	b=DLIN2X1zqlKRl3Y1upxy3MgqFN1HfR45crCFQZFz6sUQvq8NU8pQ4Up3wNMRW1T7+z2t
-	 18cilYVpDppHzW+0oRpho86asQeQ7yOP5msU4T9dCIo8XcMh4JtAcRlacW0PHE5lXbVif
-	 QPmBOunm3wHow4fe7qkvO1tP9x3NTAS5ju/xVCCDuJtHBzceI3zCUqztodX52VB5+GYkF
-	 d1JDekaunfXqe11YnR0hsMdj5e6sD/E1SQkdcdAboTPUlkW8AZlb+Onxd4Zcyx+PL2ivb
-	 qHae0/cmr7BJWzEIGpcLC3ylJ52loUF6XdjU6Tf2MVTJfLRnZ7K4AI+WTdPFFwZWa3g==
+	t=1797588808;
+	b=FhydE+3FcZ3RCWbcYMVOJntssrj5zNAqxzBbjhrdy8XTS3Bchr92tdpxGr/JoQ97Btyj
+	 XfQ4ISbveibtsnxYCQFkyF0ixPj12fIaUFlTgGZapbpbt4d/jGgx/F6bvMLE+SjRGKtmJ
+	 kMBiAbHfoL+RpCsOJymfcIuyPq2VYOEe5/zVTTAgL1HUYNVXSYR9WVUsAPQX/stm8mDMP
+	 RhS6MRLMHaOqZfuZdAa7ZHPYWnwxg7R8C+u9oYvGH8aZyGoELOQV3aAt+dZ2fJ0c+YqEZ
+	 zAHrb6MMI6hxjY4C0XoNyrmIl5ni5Pl6OV7s/zhhiod2NMm2Oyj/2V+dw/HEcb0tcHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588808;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject;
-	bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-	b=QUYnQf2z1xPjYQ12w6pUugkX67S3xVkp35FFk8ilbrPvl825IZYRtKIgexbyavC4Lmtn
-	 EWbfApBJomlREpfKUS7N/D+s6ztGE0WyOBawBYKzvI1pKF4xj8RbaojqUEWROQbQxN1A7
-	 ahtFGsSLzpgYyUKevR0tnxihL1qj1EMXy/kBv00l4Hn/tnAcunmTI9HR7JhtVDNX5UB+w
-	 HOELYcFJXwdrECZOa2tpucaYZNegIFgtkTwvYk+Wd7bkb3eSJlEauCoPA0SeAhCNU2dTb
-	 riLAS+3s3GND385VO86bdeUjSUXr02phFesFTDOKLqAzk3z+N1eyoMsf5IfUCurTBVA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=n+dsv51dnSUBb6hw8LGmodP+bY9tQuONTQEQlQGmR5I=;
+	b=eOpXmaa3ylK6oFbakTVUNJY8TtP3JqMqdg46zrwM2f/Z+WZJnnFlhPXY6DkrcmjRIIP3
+	 ojYupNawyF3NvzneW4cD9AlEH0P0uNduPNgi6gxAu5pd5vW8psLeou/xAAVRBSy77RTe0
+	 qE9kLxiQ/64904fS6eV+MAzh4J/jvllO/3w+Jf4gkpf619l2XVsXJNjYCpOv52ZfksLYp
+	 RXAmHngsUAwj0vGBV2Q8rfzX55KheIHZB6hG0VoIhbSaZRUBlk0APxZH13w9GGAifoO1R
+	 lWk8bLQ1xslE03L2WdugQZn2nC+xwckD/whMrd5FX0RsQ8SPGvb+6ljHyDvEYkKwn4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=feEfcKsr;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606A9606A31D
-	for <audit@vger.kernel.org>; Fri, 18 Dec 2026 05:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DB1606A32E
+	for <audit@vger.kernel.org>; Fri, 18 Dec 2026 10:13:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DB1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94b067cc4bdso210301885a.0
-        for <audit@vger.kernel.org>; Thu, 17 Dec 2026 21:30:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=feEfcKsr
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so4053835e9.0
+        for <audit@vger.kernel.org>; Fri, 18 Dec 2026 02:13:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1797571850; x=1798176650; darn=vger.kernel.org;
-        h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-        b=SgZjFcnp4A051vC5m8tHJ2VbeIz0p+uJSEo7+zfBnzSAkLeZ4w8TlTwsocLqL8cfSj
-         uNdmUAUrXMRSRhq3UOXKrNbzw7dwsvinxL0tcaWdTGVnKTuit8t9rJfKkNZG8pmCAdTT
-         21F5fAMok0uWD9FYn7qSnJgtcLcJT+f3APLsVn8svvELh5KnuSOHstRB0j9JlmvvGy8Y
-         loyqyZouE4pHoiSxcks5oUgQh6qm4+5s6P6bC7nIe7SQuGzVV60ySv+IJCbrskB+41T1
-         YC/O6VaGvtXBt5PPSdKL+ZCuzNZg/Ljpf6hwKJfsiMdduptVQzluhjKGyUU2OC4/hz39
-         BWFg==
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797588806; x=1798193606; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n+dsv51dnSUBb6hw8LGmodP+bY9tQuONTQEQlQGmR5I=;
+        b=feEfcKsrg2PIoiUw2Kbp9cUk5ldFvyp6KelSc8RTxdtkyuSn/xhp5FkpFFJmSO7APU
+         rIPcS/WmuVkodVm6DqWTABbo5Cl8HvDwaqiAJbmEpdEVz1ZlBE9GwCI6mxDL8+0Q6Ak5
+         Rc0rUEit8cuGGu0agk0G3xY1gT/jcyO/aoU29cXldHIKfHrcTHsCJZ44IIfNabF5ll0X
+         W3N8A7y0Km6lE0jBQxSHj8LwsAZAY6wFmHye1Jzt2dHK1BSdMpcbr75t/UwE4uWZqCD6
+         sjqGyfE3OC8VWnwa6rH3MTvHHQ89pd5uNvteNBAa56W7ooaIe0W1yG2bAgXTkyK1ePav
+         kQ/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797571850; x=1798176650;
-        h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
-        b=wILgLKzvHw9w/eUg8JupnYziTABpnfFcP376nCGCcBduhxntbhw5/GxpQ+Ek+DMv5e
-         IHViq3wVisqwKa9PMm+NNoULS+lQ0u/tlMwwihectj67ArZKdDXTmjiCUm4TFt1MZt++
-         VeV0e0C1vzujEqoATuuONWTs74Rk/AfjV830ovdWyQ+byFB2SEKz8L2WPi5pZSG7jeqD
-         xji0CHwVicUpy6+EcUKUqVxoYXd9FFDChSrsMXli+NLFChlBOprh+aM7BUhe84KalTqO
-         8x7ZDp5SDFWvHcaudy2ku1srrl3ca+lsZtqpfZ7jF6YXZPVXFKzLoog/SG7tl5gapZvD
-         wMoA==
-X-Gm-Message-State: AB4q+uGvVstUeNFhJ7gnpVxdzsj9NduZzXhfzGGNiTvSJtp8udpcVGTF
-	wJ245D8lPV2psjduR8fHqksWFZYMKopKBguliWichYHYVxH2+MYokYzPeWIkW81Fcg==
-X-Gm-Gg: AZFdTZeJa1qu+OlMbfQXGKkigHUgesPsz+YJ+gGlfmzrs+C8WXi+CGCFfDwgogHKZxA
-	7WOfOYcwO7CtwMIQ6vwrvsQOmI30m1vPeqAgcTaqsXX68vabRqETRHN+KMdHOcsvoj2JJ4tuqHC
-	mS2rLT2hurSjnTzWBtqD21NjvjK756YRoCKbUAMqfL8QUE+93GqMBMRBmIAifHRjlQZHAofmqb0
-	2GQsrPTeczqC7z21MEz8WQbqkpzapfmwGX7jWgNvsjDHh8UshYSl9hHgSDz6xw/U8ntwHX5NWUL
-	ia91ssEcT0GVKGjlhgMWqFcBE4FYrfjOb6LArVIitSOQLElUmQxQdtgGh1aex/DYkbTi9PMk0Vq
-	6jKmTTXZ8f4sXlnfobfEb9zXmA6OHmEM6KIC3CyOwcna70+hbZTyZuf1vdlydQDWutD2u+zWtso
-	XzUbwOwt8kWTx9aIu9Lf4L3qV/ch/rNZSwgKYdTTiNZspJIlFXoRGia1m+5Uim16lGakUbfSG5n
-	3O9r8/QZBODe6eBI/U1ZNOzHDrtEqO4HyOnEdqxpbtEJUtYGyBv5rgPlAx758nv0wkBpsXrN/8t
-	5W6Bt031dOolvdGomxU4beaGCM4Y5CcW23kgoWXEjzcS3Ykvcp1cbFfGyOW+XYspiy0UB6awqEG
-	IsyyM4gyj/njFRzuVcc5iEyp78fSGV5xieME7fQdpF+NVvbyzX27B7opqITVvEEo3VsIr60J6wB
-	5j0R0khB/8yrg=
-X-Received: by 2002:a05:620a:c44:b0:94d:3f5a:f95 with SMTP id af79cd13be357-94f12ba03b1mr771788985a.53.1797571850320;
-        Thu, 17 Dec 2026 21:30:50 -0800 (PST)
-Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f91dsm576469385a.2.2026.12.17.21.30.48
+        d=1e100.net; s=20260707; t=1797588806; x=1798193606;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n+dsv51dnSUBb6hw8LGmodP+bY9tQuONTQEQlQGmR5I=;
+        b=Px+doxUKmBf5zS7fY02qI30XzjQcYDnP8IofsU/tFDNj3bC4Kh8FTvCBeFllzMn3J3
+         oWlLR+kM7J3b0rYWdkbEK34UZXB0cTf/ziP34Zp07gZNYwlWaFXbga0ajl0m8auvCzbR
+         eJnWgu4Doc/IosWLYnXZAl5WvXHnB0fxV2U3K6ZX3vyiaptQJ8t7mdJ+0beunDwC/uKD
+         snPI11U/vdMBrY8fL7S56zhRrJQKJqXSFoGaSBIrMB7dkl46syV7fODgzo2IqV4u+s4K
+         iYz3cDPAZ1e+fQPSdCVvO/WFVeXaskKHuAfh2y4tJTty82cGww1aehEpvAjeKzt7jQVF
+         qqtg==
+X-Forwarded-Encrypted: i=1; AL+hErEz0543sC+hHLX55cZX7A1TQSxOEJ5OoNSvf28nzLiTyyClvJDJMkfDf9xXvcWRUhMdMe448Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQo3nHcJL2SoliyfLlHeX05A0GTmVKKPiqj2TI3Se/mG0f2LE7
+	AkeWKERxd8DWTE2Hs4/dHpgoBcqlDoB3xP27NuN7j2FWG0/Ca0Qc6d6niHgY7jqw6TDj
+X-Gm-Gg: AZFdTZfoouHFij3IaeCP5h9JojDLtlaPKFKAZ+zlFNYukuNKWkU2IPaN0dWKtAMKYc2
+	lugvIvV9Gzwdo/0xdG4eH0L460YAz6uo3IQA7NND1BF6SgwP0naHZfL9Cw4jHxcQLgN1oTjHB7i
+	sbynyFTTWN23CnQ3GFmAcsDzYP5UgWhOsLkTqnxN5nEjcKCs2mRNoBQJ2JCYkKYWCs1oNiMrINu
+	FWsVjY2Y3KrTO2YupeX+VLdBOLLokuowuuZdUHamXC1nSswuSui6jCyQwvQH7mjukd/qObAOSrr
+	vytV5D0U6+6s3dh5yaW4+qbojJsuIQjR9mj+Vte0EN7WBhB3dSKiyozy/GduezRWgf/3Jr8XmeM
+	gIz6YzZiu0wrl3AiYZFi3i98QdnmL/sZf/Sk0YnPNYeEIFjrV6o+gQ9IVv2TsKlFC8AzDhtQ0mr
+	5OGvYqcuPJYvjJ1sDOFWQi7kDiTC8jv+YZAbtK0HGkxM1ekbTS5bTpJ2zehcdblsl69uKr7Bzq6
+	tmYbhB1vh5n1m2UB/CcDTzobdlf0WtsZuDjF6/xWpftRLAqHh1EqJRjZR7AQ3Hp8HlO3OJfDl+W
+	og7CshiVm9TsT6i1PpTsXweYDEKwN6kqYm1j9xx+EowAWlWivxkxMJ/VzfAUl8HVGXq2Sb1l3qX
+	CHx25E4e5tQOhh8yxVd3a9eFcBhVZWg==
+X-Received: by 2002:a05:600c:3510:b0:4bc:6f51:e8cd with SMTP id 5b1f17b1804b1-4bd9e0698f7mr81678395e9.1.1797588806171;
+        Fri, 18 Dec 2026 02:13:26 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm29182755e9.3.2026.12.18.02.13.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:30:48 -0800 (PST)
-Date: Fri, 18 Dec 2026 00:30:48 -0500
-Message-ID: <6952721a2cfdebaaf667caab7f19dc82@paul-moore.com>
-From: Paul Moore <paul@paul-moore.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: audit@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] audit/audit-pr-20261217
+        Fri, 18 Dec 2026 02:13:25 -0800 (PST)
+Message-ID: <b7e5e531ff7c4fa5d274ecee96cb03c9aec6f1f4.camel@amutable.com>
+Subject: Re: [PATCH v2] audit: translate the ids in IPC_SET_PERM records
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Josef Bacik <josef@bacik.io>, Paul Moore <paul@paul-moore.com>, Eric
+ Paris	 <eparis@redhat.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, audit@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 11:13:23 +0100
+In-Reply-To: <20261216-b4-audit-ipc-set-v2-1-e104eb0eb032@bacik.io>
+References: <20261216-b4-audit-ipc-set-v2-1-e104eb0eb032@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: audit@vger.kernel.org
 List-Id: <audit.vger.kernel.org>
 List-Post: <mailto:audit@vger.kernel.org>
@@ -90,84 +101,92 @@ List-Subscribe: <mailto:audit+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:audit+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:audit+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Linus,
+On Thu, 2026-12-17 at 10:32 -0500, Josef Bacik wrote:
+> The ids in audit records are those of the initial user namespace.=C2=A0
+> But
+> IPC_SET_PERM has the new owner of an IPC object just as the task
+> passed it
+> to msgctl(), semctl() or shmctl().=C2=A0 If the task is in a user
+> namespace,
+> that's the wrong user.=C2=A0 For example, it logs ouid=3D5 if the owner i=
+s
+> 100005
+> on the host.
+>=20
+> Translate these ids like the others, but only when the record is
+> written.
+> Somebody else can write the uid_map during the call.=C2=A0 If audit
+> translated
+> them before ipc_update_perm() does, it could log 4294967295 even
+> though the
+> call succeeds.=C2=A0 Afterwards, if the call succeeded, it always gets th=
+e
+> same
+> ids, because a map can only be written once.
+>=20
+> An id that isn't mapped is logged as 4294967295 now, but then the
+> call
+> fails anyway.
+>=20
+> Fixes: cca080d9b622 ("userns: Convert audit to work with user
+> namespaces enabled")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-Six audit patches for the Linux v7.5 merge window:
+LGTM. Please feel free to add:
 
-- Retain file paths for descriptor PATH records
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-The fchown() syscall and other audit_file() callers did not record the
-pathname even though file->f_path was available.  Fix this by taking a
-refrence to the pathname when it is passed into the audit code, dropping
-it once the pathname has been logged into the audit record.
+Kind regards,
+Alex
 
-- Compact the audit_names and audit_context structures
-
-Reorder fields in the audit_names and audit_context structs, and change
-the file capabilities version from an integer to a s16 to reduce alignment
-padding.  This shrinks audit_context from 928 to 880 bytes on x86_64 with
-SELinux enabled, keeping it within the 1kb kmalloc class.  Even after
-adding struct path to audit_names (see above), the audit_context struct
-still fits into the 1kb class.
-
-- Add missing syscalls to the audit signal syscall class
-
-Include pidfd_send_signal(), rt_sigqueueinfo(), and rt_tgsigqueueinfo()
-in the syscall signal class so target process information is properly logged
-for audit rules matching on the signal syscall class.
-
-- Use rcu_access_pointer() to for fsnotice NULL pointer checks
-
-Use rcu_access_pointer() to silence a KCSAN error when checking an inode's
-i_fsnotify_marks field in handle_one() and handle_path().
-
-- Annotate the lockless read of the audit control lock owner
-
-Use READ_ONCE() and WRITE_ONCE() to quite KCSAN warnings when accessing
-the audit control lock owner information.
-
-Paul
-
---
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
-
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit.git
-    tags/audit-pr-20261217
-
-for you to fetch changes up to ab8541ae9f34ad9254bad4cc9b7d611efe550e60:
-
-  audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
-    (2026-12-08 22:08:48 -0500)
-
-----------------------------------------------------------------
-audit/stable-7.5 PR 20261217
-----------------------------------------------------------------
-
-Babanpreet Singh (1):
-      audit: annotate the lockless read of the audit control lock owner
-
-Christian Göttsche (3):
-      audit: compact name entries and context fields
-      audit: return the collected entry from __audit_inode()
-      audit: retain file paths for descriptor PATH records
-
-Jeffrey Bencteux (1):
-      audit: add missing syscalls to signal class
-
-Jiayi Zhang (1):
-      audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
-
- include/asm-generic/audit_signal.h |    3 ++
- include/linux/audit.h              |    6 +++--
- kernel/audit.c                     |    6 ++---
- kernel/audit.h                     |   16 ++++++-------
- kernel/auditsc.c                   |   34 +++++++++++++++++++++--------
- 5 files changed, 43 insertions(+), 22 deletions(-)
-
---
-paul-moore.com
+> ---
+> v1:
+> https://lore.kernel.org/all/20261215-b4-audit-ipc-set-v1-1-c52abc595e3f@b=
+acik.io/
+>=20
+> v1->v2:
+> - Translated the ids when the record is written, so it can't race
+> with the
+> =C2=A0 uid_map (Sashiko).
+> - Fixed the Fixes tag (Sashiko).
+>=20
+> =C2=A0kernel/auditsc.c | 8 ++++++--
+> =C2=A01 file changed, 6 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/kernel/auditsc.c b/kernel/auditsc.c
+> index 552ba9f4fb0a5..c1a8266f69e80 100644
+> --- a/kernel/auditsc.c
+> +++ b/kernel/auditsc.c
+> @@ -1390,6 +1390,10 @@ static void show_special(struct audit_context
+> *context, int *call_panic)
+> =C2=A0				*call_panic =3D 1;
+> =C2=A0		}
+> =C2=A0		if (context->ipc.has_perm) {
+> +			struct user_namespace *ns =3D
+> current_user_ns();
+> +			kuid_t uid =3D make_kuid(ns, context-
+> >ipc.perm_uid);
+> +			kgid_t gid =3D make_kgid(ns, context-
+> >ipc.perm_gid);
+> +
+> =C2=A0			audit_log_end(ab);
+> =C2=A0			ab =3D audit_log_start(context, GFP_KERNEL,
+> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0 AUDIT_IPC_SET_PERM);
+> @@ -1398,8 +1402,8 @@ static void show_special(struct audit_context
+> *context, int *call_panic)
+> =C2=A0			audit_log_format(ab,
+> =C2=A0				"qbytes=3D%lx ouid=3D%u ogid=3D%u
+> mode=3D%#ho",
+> =C2=A0				context->ipc.qbytes,
+> -				context->ipc.perm_uid,
+> -				context->ipc.perm_gid,
+> +				from_kuid(&init_user_ns, uid),
+> +				from_kgid(&init_user_ns, gid),
+> =C2=A0				context->ipc.perm_mode);
+> =C2=A0		}
+> =C2=A0		break;
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261215-b4-audit-ipc-set-7bbeedd84748
